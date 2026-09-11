@@ -15,8 +15,6 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Version information for the activity cards course format.
- *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -28,7 +26,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'format_topicsactivitycards';
-$plugin->release = '1.1.0';
-$plugin->version = 2025062004;
+$plugin->release = '1.1.1';
+$plugin->version = 2026091100;
 $plugin->requires = 2024100701;
 $plugin->maturity = MATURITY_STABLE;
