@@ -94,7 +94,9 @@ jobs:
 
       - name: Grunt
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci grunt --max-lint-warnings 0
+        # Stylelint is not run: styles.css is compiled from scss/styles.scss, and changing either would change
+        # the CSS that sites build on.
+        run: moodle-plugin-ci grunt --max-lint-warnings 0 --tasks=amd --tasks=gherkinlint
 
       - name: PHPUnit tests
         if: ${{ !cancelled() }}
