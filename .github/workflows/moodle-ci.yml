@@ -106,6 +106,18 @@ jobs:
         id: behat
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci behat --profile chrome --scss-deprecations
+        env:
+          # Save the screenshots and markup used to compare the layout between Moodle versions.
+          FORMAT_TOPICSACTIVITYCARDS_SCREENSHOT_DIR: ${{ github.workspace }}/screenshots
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() && matrix.database == 'pgsql' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: Screenshots (${{ matrix.moodle-branch }})
+          path: ${{ github.workspace }}/screenshots
+          retention-days: 30
+          if-no-files-found: ignore
 
       - name: Upload Behat Faildump
         if: ${{ failure() && steps.behat.outcome == 'failure' }}
