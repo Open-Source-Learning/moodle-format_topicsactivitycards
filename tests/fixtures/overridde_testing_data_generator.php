@@ -18,7 +18,17 @@ namespace format_topicsactivitycards\fixtures;
 
 use testing_data_generator;
 
+defined('MOODLE_INTERNAL') || die();
+
 require_once("$CFG->dirroot/lib/testing/generator/data_generator.php");
+
+/**
+ * Data generator that creates courses in this format where core tests ask for topics.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class overridde_testing_data_generator extends testing_data_generator {
     public function create_course($record = null, array $options = null) {
 

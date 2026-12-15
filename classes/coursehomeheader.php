@@ -16,6 +16,13 @@
 
 namespace format_topicsactivitycards;
 
+/**
+ * Renderable for the course home page heading card.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class coursehomeheader implements \renderable {
     public $course;
     public $formatoptions;
