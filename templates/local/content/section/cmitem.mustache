@@ -58,7 +58,7 @@
 {{^layoutlist}}
 <li
     class="activity activity-wrapper tac-container {{module}} modtype_{{module}} {{extraclasses}} {{#hasinfo}}hasinfo{{/hasinfo}} tactaggable
-        {{#widthclass}}float-left  p-3 {{widthclass}} {{/widthclass}}"
+        {{#widthclass}}float-start  p-3 {{widthclass}} {{/widthclass}}"
     id="{{anchor}}"
     data-for="cmitem"
     data-id="{{id}}"
@@ -92,7 +92,7 @@
         {{/cardimage}}
 
             {{#duration}}
-                <div class="tac-card-duration text-right p-2">
+                <div class="tac-card-duration text-end p-2">
                     <div class="tac-card-duration-circle bg-primary text-white border shadow rounded-circle p-3 d-inline-flex justify-content-center align-items-center flex-column">
                         {{{duration}}}
                     </div>
