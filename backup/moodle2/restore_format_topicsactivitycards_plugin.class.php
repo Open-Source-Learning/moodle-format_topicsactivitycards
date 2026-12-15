@@ -93,6 +93,8 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
      * Process the 'plugin_format_topicsactivitycards_course' element within the 'course' element in the 'course.xml' file
      * in the '/course'
      * folder of the zipped backup 'mbz' file.
+     *
+     * @param array|stdClass $data the card settings of the module
      */
     public function process_metadata($data) {
         global $DB;
