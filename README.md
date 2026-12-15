@@ -1,45 +1,57 @@
-# Topics activity cards format #
+# Topics activity cards format for Moodle
 
-A simple format to allow topics and activities to be displayed as cards.
+A course format that shows a course's sections and activities as cards, with images, descriptions, durations and
+tags. Learners see an attractive, visual course page, and teachers control each card's layout without any custom
+code.
 
-## Installing via uploaded ZIP file ##
+**[Read the documentation](https://open-source-learning.github.io/moodle-format_topicsactivitycards/)** for a full
+walkthrough with screenshots.
 
-1. Log in to your Moodle site as an admin and go to _Site administration >
-   Plugins > Install plugins_.
-2. Upload the ZIP file with the plugin code. You should only be prompted to add
-   extra details if your plugin type is not automatically detected.
-3. Check the plugin validation report and finish the installation.
+## Requirements
 
-## Installing manually ##
+- Moodle 4.5.
 
-The plugin can be also installed by putting the contents of this directory to
+## Installation
 
-    {your/moodle/dirroot}/course/format/topicsactivitycards
+- Install the plugin from *Site administration > Plugins > Install plugins*, or unzip it into
+  `course/format/topicsactivitycards`.
+- Log in as an administrator and complete the upgrade.
 
-Afterwards, log in to your Moodle site as an admin and go to _Site administration >
-Notifications_ to complete the installation.
+## Getting started
 
-Alternatively, you can run
+- In a course's settings, set *Format* to *Topics activity cards format*, and choose the default layouts for its
+  sections and activities.
+- In each section's settings, choose its layout and width, and give it a card image or video, tags and extra CSS
+  classes.
+- In each activity's settings, give its card an image or icon, a duration, tags, a footer, a width, and an optional
+  description to show in place of the activity's own.
+- Learners can filter the course by tag, and SCORM packages can be shown full-screen.
 
-    $ php admin/cli/upgrade.php
+See the [documentation](https://open-source-learning.github.io/moodle-format_topicsactivitycards/) for details of
+every setting.
 
-to complete the installation from the command line.
+## Recompiling the CSS
 
-## To recompile the CSS ##
+```
 sass scss/styles.scss styles.css
+```
 
-## License ##
+## Support
 
-2023 Andrew Hancox <andrewdchancox@googlemail.com>
+Please report bugs and suggest improvements in the
+[issue tracker](https://github.com/Open-Source-Learning/moodle-format_topicsactivitycards/issues).
 
-This program is free software: you can redistribute it and/or modify it under
-the terms of the GNU General Public License as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later
-version.
+If the plugin is useful to you, please consider
+[making a donation](https://buy.stripe.com/dRmdR96Vi10a5qt2yV2VG02) to support its development.
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY
-WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+## Author
 
-You should have received a copy of the GNU General Public License along with
-this program.  If not, see <https://www.gnu.org/licenses/>.
+The plugin has been written and is currently maintained by
+[Andrew Hancox](https://www.linkedin.com/in/andrewdchancox/) on behalf of
+[Open Source Learning](https://opensourcelearning.co.uk).
+
+## Licence
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. See [LICENSE.md](LICENSE.md).
