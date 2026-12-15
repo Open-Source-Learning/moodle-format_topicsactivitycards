@@ -85,6 +85,10 @@ class format_topicsactivitycards extends format_topics {
             $PAGE->requires->js_call_amd('format_topicsactivitycards/fullscreen', 'init');
             $PAGE->add_header_action($OUTPUT->render_from_template('format_topicsactivitycards/fullscreentoggle', []));
         }
+
+        if (!empty($formatoptions['autofullscreenscorm']) && $PAGE->pagetype === 'mod-scorm-player') {
+            $PAGE->requires->js_call_amd('format_topicsactivitycards/fullscreen', 'initAuto');
+        }
     }
 
     public function course_format_options($foreditform = false) {
@@ -123,6 +127,15 @@ class format_topicsactivitycards extends format_topics {
 
                 $courseformatoptionsforedit['showfullscreen'] = [
                     'label' => new lang_string('showfullscreen', 'format_topicsactivitycards'),
+                    'element_type' => 'advcheckbox',
+                    'default' => false,
+                    'type' => PARAM_BOOL,
+                ];
+
+                $courseformatoptionsforedit['autofullscreenscorm'] = [
+                    'label' => new lang_string('autofullscreenscorm', 'format_topicsactivitycards'),
+                    'help' => 'autofullscreenscorm',
+                    'help_component' => 'format_topicsactivitycards',
                     'element_type' => 'advcheckbox',
                     'default' => false,
                     'type' => PARAM_BOOL,
@@ -235,6 +248,11 @@ class format_topicsactivitycards extends format_topics {
                 ];
 
                 $courseformatoptions['showfullscreen'] = [
+                    'default' => false,
+                    'type' => PARAM_BOOL,
+                ];
+
+                $courseformatoptions['autofullscreenscorm'] = [
                     'default' => false,
                     'type' => PARAM_BOOL,
                 ];
