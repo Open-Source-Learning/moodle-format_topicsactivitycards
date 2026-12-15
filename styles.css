@@ -530,4 +530,23 @@
   color: #83C55B;
 }
 
+@media (min-width: 992px) {
+  body.format-topicsactivitycards.overridefixedwidthcoursepage:has(.drawerheadertop) .drawer.drawer-left.show {
+    left: var(--mds-spacing-lg, 1.25rem) !important;
+    right: auto !important;
+  }
+  body.format-topicsactivitycards.overridefixedwidthcoursepage:has(.drawerheadertop) .drawer.drawer-right.show {
+    left: auto !important;
+    right: var(--mds-spacing-lg, 1.25rem) !important;
+  }
+  body.format-topicsactivitycards.overridefixedwidthcoursepage:has(.drawerheadertop) .drawer-toggles .drawer-left-toggle {
+    left: calc(var(--mds-spacing-lg, 1.25rem) - 16px) !important;
+    right: auto !important;
+  }
+  body.format-topicsactivitycards.overridefixedwidthcoursepage:has(.drawerheadertop) .drawer-toggles .drawer-right-toggle {
+    left: auto !important;
+    right: calc(var(--mds-spacing-lg, 1.25rem) - 16px) !important;
+  }
+}
+
 /*# sourceMappingURL=styles.css.map */

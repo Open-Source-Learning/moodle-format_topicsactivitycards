@@ -323,3 +323,31 @@ $doughnut-text-colour: $body-color;
     }
   }
 }
+
+// From Moodle 5.3 the drawers and their toggles sit beside a course page of the standard width. When the course page
+// is full width they would cover its edges, so keep them at the edges of the screen, as Moodle does when the page is
+// too wide for them. Only 5.3's drawers have .drawerheadertop, so earlier versions are not affected.
+@media (min-width: 992px) {
+  body.format-topicsactivitycards.overridefixedwidthcoursepage:has(.drawerheadertop) {
+    .drawer.drawer-left.show {
+      left: var(--mds-spacing-lg, 1.25rem) !important;
+      right: auto !important;
+    }
+
+    .drawer.drawer-right.show {
+      left: auto !important;
+      right: var(--mds-spacing-lg, 1.25rem) !important;
+    }
+
+    // The toggle buttons have a 16px margin on each side.
+    .drawer-toggles .drawer-left-toggle {
+      left: calc(var(--mds-spacing-lg, 1.25rem) - 16px) !important;
+      right: auto !important;
+    }
+
+    .drawer-toggles .drawer-right-toggle {
+      left: auto !important;
+      right: calc(var(--mds-spacing-lg, 1.25rem) - 16px) !important;
+    }
+  }
+}
