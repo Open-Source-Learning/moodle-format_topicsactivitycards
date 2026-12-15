@@ -681,11 +681,11 @@ class format_topicsactivitycards extends format_topics {
     private $sectioncardimages = null;
 
     public function get_section_cardimages() {
-        if (isset($this->section_cardimages)) {
-            return $this->section_cardimages;
+        if (isset($this->sectioncardimages)) {
+            return $this->sectioncardimages;
         }
 
-        $this->section_cardimages = [];
+        $this->sectioncardimages = [];
 
         $fs = get_file_storage();
         $filerecords = $fs->get_area_files(
@@ -711,10 +711,10 @@ class format_topicsactivitycards extends format_topics {
             );
             $imageurl = $imageurl->out();
 
-            $this->section_cardimages[$file->get_itemid()] = $imageurl;
+            $this->sectioncardimages[$file->get_itemid()] = $imageurl;
         }
 
-        return $this->section_cardimages;
+        return $this->sectioncardimages;
     }
 
 
