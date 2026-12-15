@@ -1363,6 +1363,23 @@ function format_topicsactivitycards_coursemodule_validation($formwrapper, $data)
  * @return bool false if the file was not found, does not return if found
  */
 function format_topicsactivitycards_pluginfile($course, $cm, context $context, $filearea, $args, $forcedownload) {
+    $courseareas = ['sectioncardbackgroundimage', 'overridesectionsummary', 'tactagsheader'];
+    $moduleareas = ['cardbackgroundimage', 'activitydescription', 'cardfooter'];
+
+    if ($context->contextlevel == CONTEXT_COURSE && in_array($filearea, $courseareas)) {
+        require_course_login($course, true);
+    } else if ($context->contextlevel == CONTEXT_MODULE && in_array($filearea, $moduleareas)) {
+        // As for activity descriptions in core: the files of an activity that is shown on the course page, even if it
+        // is restricted, can be seen by anyone who can see the course page.
+        require_course_login($course, true);
+        $cminfo = get_fast_modinfo($course)->get_cm($cm->id);
+        if (!$cminfo->uservisible && !$cminfo->is_visible_on_course_page()) {
+            require_course_login($course, true, $cminfo);
+        }
+    } else {
+        return false;
+    }
+
     $itemid = array_shift($args); // Ignore revision - designed to prevent caching problems only...
 
     $relativepath = implode('/', $args);
