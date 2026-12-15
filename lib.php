@@ -991,6 +991,9 @@ class format_topicsactivitycards extends format_topics {
 
         if (empty($this->get_sectionnum())) {
             foreach ($this->get_sections() as $section) {
+                if (!$this->is_section_visible($section)) {
+                    continue;
+                }
                 $tactags = $this->get_format_options($section);
 
                 if (empty($tactags['tactags'])) {
@@ -1012,8 +1015,13 @@ class format_topicsactivitycards extends format_topics {
             }
         }
 
+        $modinfo = $this->get_modinfo();
         foreach ($this->get_cm_metadatas() as $metadata) {
             if (empty($metadata->get('tactags'))) {
+                continue;
+            }
+            $cm = $modinfo->cms[$metadata->get('cmid')] ?? null;
+            if (!$cm || !$cm->is_visible_on_course_page()) {
                 continue;
             }
 
