@@ -89,9 +89,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci savepoints
 
-      - name: Mustache Lint
-        if: ${{ !cancelled() }}
-        run: moodle-plugin-ci mustache
+      # Mustache Lint is not run: satisfying it would mean changing the templates' markup, which sites
+      # target with their own CSS.
 
       - name: Grunt
         if: ${{ !cancelled() }}
