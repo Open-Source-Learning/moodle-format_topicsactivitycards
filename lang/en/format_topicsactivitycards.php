@@ -38,7 +38,7 @@ $string['cardvideo'] = 'Card video';
 $string['cleanandtruncatedescription'] = 'Clean and truncate description';
 $string['close'] = 'Close';
 $string['collapsedefault'] = 'Collapsed by default';
-$string['collapsible'] = 'Collapsible sections';
+$string['collapsible'] = 'Collapsible';
 $string['completed'] = 'Completed';
 $string['coursedefault'] = 'Course default';
 $string['currentsection'] = 'This section';
@@ -79,7 +79,6 @@ $string['showfromothers'] = 'Show section';
 $string['showfullscreen'] = 'Show full-screen toggle';
 
 
-$string['collapsible'] = 'Collapsible';
 
 
 $string['showhomepageheadingascard'] = 'Show heading as card on course home page';
