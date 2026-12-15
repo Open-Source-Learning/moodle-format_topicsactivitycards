@@ -113,7 +113,7 @@ class section extends section_base {
         }
 
         $model->widthclass = $this->format->normalise_render_width($sectionoptions['renderwidth'] ?? null);
-        $model->extraclasses .= $sectionoptions['additionalcssclasses'] ?? '';
+        $model->extraclasses .= ' ' . ($sectionoptions['additionalcssclasses'] ?? '');
 
         $cardimages = $format->get_section_cardimages();
         if (isset($cardimages[$this->section->id])) {
