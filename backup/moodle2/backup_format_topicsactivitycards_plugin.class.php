@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Backup support for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -23,10 +25,14 @@
  * @copyright 2021, Andrew Hancox
  */
 
-defined('MOODLE_INTERNAL') || die();
-
+/**
+ * Backup support for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class backup_format_topicsactivitycards_plugin extends backup_format_plugin {
-
     /**
      * Returns the format information to attach to course element
      */
@@ -37,7 +43,11 @@ class backup_format_topicsactivitycards_plugin extends backup_format_plugin {
         // Create one standard named plugin element (the visible container).
         // The courseid not required as populated on restore.
         $pluginwrapper = new backup_nested_element($this->get_recommended_name());
-        $metadatarecords = new backup_nested_element('metadata', ['cmid'], ['duration', 'renderwidth', 'overlaycardimage', 'cleanandtruncatedescription', 'additionalcssclasses']);
+        $metadatarecords = new backup_nested_element(
+            'metadata',
+            ['cmid'],
+            ['duration', 'renderwidth', 'overlaycardimage', 'cleanandtruncatedescription', 'additionalcssclasses']
+        );
 
         // Connect the visible container ASAP.
         $plugin->add_child($pluginwrapper);
@@ -54,11 +64,21 @@ class backup_format_topicsactivitycards_plugin extends backup_format_plugin {
         return $plugin;
     }
 
+    /**
+     * Returns the format information to attach to the course element.
+     *
+     * @return backup_plugin_element
+     */
     protected function define_course_plugin_structure() {
         $plugin = $this->get_plugin_element();
 
         $pluginwrapper = new backup_nested_element($this->get_recommended_name());
-        $pluginwrapper->annotate_files('format_topicsactivitycards', 'sectioncardbackgroundimage', null, $this->task->get_contextid());
+        $pluginwrapper->annotate_files(
+            'format_topicsactivitycards',
+            'sectioncardbackgroundimage',
+            null,
+            $this->task->get_contextid()
+        );
 
         $plugin->add_child($pluginwrapper);
 

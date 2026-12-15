@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * English language strings for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -29,6 +31,8 @@ $string['aboutthiscourse'] = 'About this course';
 $string['activitydescription'] = 'Override activity description';
 $string['additionalcssclasses'] = 'Additional CSS classes';
 $string['addsections'] = 'Add section';
+$string['autofullscreenscorm'] = 'Automatically make SCORM packages full-screen';
+$string['autofullscreenscorm_help'] = 'If enabled, the SCORM player will switch to full-screen the first time the learner clicks, taps or presses a key inside the SCORM package. Learners can leave full-screen at any time by pressing Esc.';
 $string['cardfooter'] = 'Card footer';
 $string['cardimage'] = 'Card image';
 $string['cardimagedescription'] = 'An image 398px by 174px';
@@ -36,7 +40,7 @@ $string['cardvideo'] = 'Card video';
 $string['cleanandtruncatedescription'] = 'Clean and truncate description';
 $string['close'] = 'Close';
 $string['collapsedefault'] = 'Collapsed by default';
-$string['collapsible'] = 'Collapsible sections';
+$string['collapsible'] = 'Collapsible';
 $string['completed'] = 'Completed';
 $string['coursedefault'] = 'Course default';
 $string['currentsection'] = 'This section';
@@ -77,9 +81,6 @@ $string['showfromothers'] = 'Show section';
 $string['showfullscreen'] = 'Show full-screen toggle';
 
 
-$string['autofullscreenscorm'] = 'Automatically make SCORM packages full-screen';
-$string['autofullscreenscorm_help'] = 'If enabled, the SCORM player will switch to full-screen the first time the learner clicks, taps or presses a key inside the SCORM package. Learners can leave full-screen at any time by pressing Esc.';
-$string['collapsible'] = 'Collapsible';
 
 
 $string['showhomepageheadingascard'] = 'Show heading as card on course home page';

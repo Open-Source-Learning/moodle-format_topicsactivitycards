@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Renderer for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -31,10 +33,22 @@ use format_topics\output\renderer as section_renderer;
 use format_topicsactivitycards\coursehomeheader;
 use moodle_url;
 
+/**
+ * Renderer for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class renderer extends section_renderer {
-
     // Override any necessary renderer method here.
 
+    /**
+     * Render the heading card shown on the course home page.
+     *
+     * @param coursehomeheader $renderable
+     * @return string HTML
+     */
     public function render_coursehomeheader(coursehomeheader $renderable) {
         $course = new core_course_list_element($renderable->course);
 
@@ -57,16 +71,20 @@ class renderer extends section_renderer {
 
         if ($course->has_summary()) {
             $chelper = new coursecat_helper();
-            $model->coursesummary = $chelper->get_course_formatted_summary($course,
-                ['overflowdiv' => true, 'noclean' => true, 'para' => false]);
+            $model->coursesummary = $chelper->get_course_formatted_summary(
+                $course,
+                ['overflowdiv' => true, 'noclean' => true, 'para' => false]
+            );
         }
 
         if (
-            !empty($renderable->format_options['showcompletionstate'])
+            !empty($renderable->formatoptions['showcompletionstate'])
             && $renderable->course->enablecompletion
         ) {
             $model->showstatuspercentage = true;
-            $model->statuspercentage = number_format(\core_completion\progress::get_course_progress_percentage($renderable->course) ?? 0);
+            $model->statuspercentage = number_format(
+                \core_completion\progress::get_course_progress_percentage($renderable->course) ?? 0
+            );
         }
 
         return $this->render_from_template('format_topicsactivitycards/coursehomeheader', $model);

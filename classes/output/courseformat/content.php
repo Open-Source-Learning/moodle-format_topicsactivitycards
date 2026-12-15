@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Course content output for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -28,17 +30,32 @@ namespace format_topicsactivitycards\output\courseformat;
 use context_course;
 use format_topics\output\courseformat\content as content_base;
 
+/**
+ * Course content output for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class content extends content_base {
-
     /**
      * Returns the output class template path.
      *
      * This method redirects the default template when the course content is rendered.
+     *
+     * @param \renderer_base $renderer typically, the renderer that's calling this function
+     * @return string the template path
      */
     public function get_template_name(\renderer_base $renderer): string {
         return 'format_topicsactivitycards/local/content';
     }
 
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param \renderer_base $output typically, the renderer that's calling this function
+     * @return \stdClass data context for a mustache template
+     */
     public function export_for_template(\renderer_base $output) {
         global $PAGE;
 
@@ -65,7 +82,8 @@ class content extends content_base {
                     'tactagsheader',
                     0
                 ),
-                $formatoptions['tactagsheaderformat']);
+                $formatoptions['tactagsheaderformat']
+            );
 
             $data->completionhelp .= $output->render_from_template('format_topicsactivitycards/lozenges', [
                 'lozengesheader' => $lozengesheader,

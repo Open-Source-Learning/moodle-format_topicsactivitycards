@@ -29,7 +29,6 @@ use stdClass;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class stateactions_test extends \advanced_testcase {
-
     /**
      * Enrol a user into a course and login as this user.
      *

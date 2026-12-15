@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Course module item output for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -28,7 +30,20 @@ namespace format_topicsactivitycards\output\courseformat\content\section;
 use core_courseformat\output\local\content\section\cmitem as cmitem_base;
 use core_tag_tag;
 
+/**
+ * Course module item output, adding the card settings of the activity.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class cmitem extends cmitem_base {
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param \renderer_base $output typically, the renderer that's calling this function
+     * @return \stdClass data context for a mustache template
+     */
     public function export_for_template(\renderer_base $output): \stdClass {
         $model = parent::export_for_template($output);
         $format = $this->format;
@@ -61,8 +76,11 @@ class cmitem extends cmitem_base {
 
         if (!empty($metadata)) {
             if (empty($metadata->get('activitydescription'))) {
-                // For none label activities, strip html from the description.
-                if (!empty($metadata->get('cleanandtruncatedescription')) && strlen($model->cmformat->altcontent) > 1000) {// width!
+                // For none label activities, strip html from the description. Width!
+                if (
+                    !empty($metadata->get('cleanandtruncatedescription')) &&
+                    strlen($model->cmformat->altcontent) > 1000
+                ) {
                     $model->cmformat->altcontent = shorten_text(strip_tags($model->cmformat->altcontent), 1000);
                 }
             } else {
@@ -76,7 +94,10 @@ class cmitem extends cmitem_base {
                 );
 
                 $model->cmformat->hasname = true;
-                $model->cmformat->altcontent = format_text($model->cmformat->altcontent, $metadata->get('activitydescriptionformat'));
+                $model->cmformat->altcontent = format_text(
+                    $model->cmformat->altcontent,
+                    $metadata->get('activitydescriptionformat')
+                );
             }
 
             if (!empty($metadata->get('cardfooter'))) {
@@ -96,7 +117,10 @@ class cmitem extends cmitem_base {
             $model->extraclasses = $metadata->get('additionalcssclasses');
             if (!empty($metadata->get('fontawesomeicon'))) {
                 $model->fontawesomeicon = $output->pix_icon(
-                    explode(':', $metadata->get('fontawesomeicon'))[1], '', null, ['class' => 'text-dark']
+                    explode(':', $metadata->get('fontawesomeicon'))[1],
+                    '',
+                    null,
+                    ['class' => 'text-dark']
                 );
             }
         }
@@ -126,6 +150,12 @@ class cmitem extends cmitem_base {
         return $model;
     }
 
+    /**
+     * Returns the output class template path.
+     *
+     * @param \renderer_base $renderer typically, the renderer that's calling this function
+     * @return string the template path
+     */
     public function get_template_name(\renderer_base $renderer): string {
         return "format_topicsactivitycards/local/content/section/cmitem";
     }

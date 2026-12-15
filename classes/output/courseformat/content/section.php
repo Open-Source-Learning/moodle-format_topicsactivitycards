@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Section output for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -32,8 +34,20 @@ use format_topicsactivitycards;
 use renderer_base;
 use stdClass;
 
+/**
+ * Section output, adding the card settings of the section.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class section extends section_base {
-
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param renderer_base $output typically, the renderer that's calling this function
+     * @return stdClass data context for a mustache template
+     */
     public function export_for_template(renderer_base $output): stdClass {
         $model = parent::export_for_template($output);
         $format = $this->format;
@@ -74,7 +88,10 @@ class section extends section_base {
                 $section->id
             );
 
-            $model->summary->summarytext = format_text($model->summary->summarytext, $sectionoptions['overridesectionsummaryformat']);
+            $model->summary->summarytext = format_text(
+                $model->summary->summarytext,
+                $sectionoptions['overridesectionsummaryformat']
+            );
         }
 
         if (empty($this->format->get_sectionnum())) {
@@ -85,7 +102,6 @@ class section extends section_base {
         } else {
             $model->returntocourselink = course_get_url($this->format->get_course()->id);
             return $model;
-
         }
 
         if ($sectionoptions['sectionheading'] == format_topicsactivitycards::SECTIONHEADING_HEADER) {
@@ -105,12 +121,17 @@ class section extends section_base {
         }
         if (!empty($sectionoptions['fontawesomeicon'])) {
             $model->fontawesomeicon = $output->pix_icon(
-                explode(':', $sectionoptions['fontawesomeicon'])[1], '', null, ['class' => 'text-dark']
+                explode(':', $sectionoptions['fontawesomeicon'])[1],
+                '',
+                null,
+                ['class' => 'text-dark']
             );
         }
 
         if (!empty($sectionoptions['sectioncardbackgroundvideo'])) {
-            $model->cardvideo = core_media_manager::instance()->embed_alternatives([new \moodle_url($sectionoptions['sectioncardbackgroundvideo'])]);
+            $model->cardvideo = core_media_manager::instance()->embed_alternatives(
+                [new \moodle_url($sectionoptions['sectioncardbackgroundvideo'])]
+            );
         }
 
         if ($section->uservisible) {
@@ -118,7 +139,8 @@ class section extends section_base {
         }
 
         if (empty($sectionoptions['overridesectionsummary'])) {
-            if (!empty($sectionoptions['cleanandtruncatedescription']) && strlen($model->summary->summarytext) > 250) {// width!
+            // Width!
+            if (!empty($sectionoptions['cleanandtruncatedescription']) && strlen($model->summary->summarytext) > 250) {
                 $model->summary->summarytext = shorten_text(strip_tags($model->summary->summarytext), 250);
             }
         }
@@ -126,6 +148,13 @@ class section extends section_base {
         return $model;
     }
 
+    /**
+     * Add the section course modules to the data structure.
+     *
+     * @param stdClass $data the current cm data reference
+     * @param renderer_base $output typically, the renderer that's calling this function
+     * @return bool if the cm has name data
+     */
     protected function add_cm_data(stdClass &$data, renderer_base $output): bool {
         $sectionoptions = $this->format->get_format_options($this->section);
         $section = $this->section;
@@ -169,6 +198,12 @@ class section extends section_base {
         return $result;
     }
 
+    /**
+     * Returns the output class template path.
+     *
+     * @param renderer_base $renderer typically, the renderer that's calling this function
+     * @return string the template path
+     */
     public function get_template_name(renderer_base $renderer): string {
         return "format_topicsactivitycards/local/content/section";
     }

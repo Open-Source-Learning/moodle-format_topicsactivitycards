@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Unit tests for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -29,21 +31,28 @@ namespace format_topicsactivitycards;
 
 use core_external\external_api;
 use format_topicsactivitycards\fixtures\overridde_testing_data_generator;
-use format_topics\format_topics_test;
 use testing_data_generator;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once($CFG->dirroot . '/course/lib.php');
-require_once($CFG->dirroot . '/course/format/topics/tests/format_topics_test.php');
 
-final class format_topicsactivitycards_test extends format_topics_test {
-
+/**
+ * Unit tests for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \format_topicsactivitycards
+ */
+final class format_topicsactivitycards_test extends \advanced_testcase {
+    /**
+     * @var \testing_data_generator|null Data generator that creates courses in this format.
+     */
     protected static $generator = null;
     /**
      * Get data generator
-     * @static
      * @return testing_data_generator
      */
     public static function getdatagenerator() {
@@ -67,8 +76,10 @@ final class format_topicsactivitycards_test extends format_topics_test {
         // Generate a course with 5 sections.
         $generator = $this->getDataGenerator();
         $numsections = 5;
-        $course = $generator->create_course(['numsections' => $numsections, 'format' => 'topics'],
-            ['createsections' => true]);
+        $course = $generator->create_course(
+            ['numsections' => $numsections, 'format' => 'topics'],
+            ['createsections' => true]
+        );
 
         // Get section names for course.
         $coursesections = $DB->get_records('course_sections', ['course' => $course->id]);
@@ -98,8 +109,10 @@ final class format_topicsactivitycards_test extends format_topics_test {
         $this->resetAfterTest();
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
-        $course = $this->getDataGenerator()->create_course(['numsections' => 5, 'format' => 'topics'],
-            ['createsections' => true]);
+        $course = $this->getDataGenerator()->create_course(
+            ['numsections' => 5, 'format' => 'topics'],
+            ['createsections' => true]
+        );
         $section = $DB->get_record('course_sections', ['course' => $course->id, 'section' => 2]);
 
         // Call webservice without necessary permissions.
@@ -107,15 +120,22 @@ final class format_topicsactivitycards_test extends format_topics_test {
             \core_external::update_inplace_editable('format_topicsactivitycards', 'sectionname', $section->id, 'New section name');
             $this->fail('Exception expected');
         } catch (\moodle_exception $e) {
-            $this->assertEquals('Course or activity not accessible. (Not enrolled)',
-                $e->getMessage());
+            $this->assertEquals(
+                'Course or activity not accessible. (Not enrolled)',
+                $e->getMessage()
+            );
         }
 
         // Change to teacher and make sure that section name can be updated using web service update_inplace_editable().
         $teacherrole = $DB->get_record('role', ['shortname' => 'editingteacher']);
         $this->getDataGenerator()->enrol_user($user->id, $course->id, $teacherrole->id);
 
-        $res = \core_external::update_inplace_editable('format_topicsactivitycards', 'sectionname', $section->id, 'New section name');
+        $res = \core_external::update_inplace_editable(
+            'format_topicsactivitycards',
+            'sectionname',
+            $section->id,
+            'New section name'
+        );
         $res = external_api::clean_returnvalue(\core_external::update_inplace_editable_returns(), $res);
         $this->assertEquals('New section name', $res['value']);
         $this->assertEquals('New section name', $DB->get_field('course_sections', 'name', ['id' => $section->id]));
@@ -131,8 +151,10 @@ final class format_topicsactivitycards_test extends format_topics_test {
 
         $this->resetAfterTest();
         $user = $this->getDataGenerator()->create_user();
-        $course = $this->getDataGenerator()->create_course(['numsections' => 5, 'format' => 'topics'],
-            ['createsections' => true]);
+        $course = $this->getDataGenerator()->create_course(
+            ['numsections' => 5, 'format' => 'topics'],
+            ['createsections' => true]
+        );
         $teacherrole = $DB->get_record('role', ['shortname' => 'editingteacher']);
         $this->getDataGenerator()->enrol_user($user->id, $course->id, $teacherrole->id);
         $this->setUser($user);
@@ -140,7 +162,11 @@ final class format_topicsactivitycards_test extends format_topics_test {
         $section = $DB->get_record('course_sections', ['course' => $course->id, 'section' => 2]);
 
         // Call callback format_topics_inplace_editable() directly.
-        $tmpl = component_callback('format_topicsactivitycards', 'inplace_editable', ['sectionname', $section->id, 'Rename me again']);
+        $tmpl = component_callback(
+            'format_topicsactivitycards',
+            'inplace_editable',
+            ['sectionname', $section->id, 'Rename me again']
+        );
         $this->assertInstanceOf('core\output\inplace_editable', $tmpl);
         $res = $tmpl->export_for_template($PAGE->get_renderer('core'));
         $this->assertEquals('Rename me again', $res['value']);

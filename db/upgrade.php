@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Upgrade steps for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -23,6 +25,12 @@
  * @copyright 2021, Andrew Hancox
  */
 
+/**
+ * Upgrade the activity cards course format.
+ *
+ * @param int $oldversion the version we are upgrading from
+ * @return bool
+ */
 function xmldb_format_topicsactivitycards_upgrade($oldversion) {
     global $DB;
 
@@ -136,14 +144,16 @@ function xmldb_format_topicsactivitycards_upgrade($oldversion) {
     }
 
     if ($oldversion < 2020061550) {
-        foreach ([
+        foreach (
+            [
                      'update {topicsactivitycards_metadata} set renderwidth = 4 where renderwidth = 10',
                      'update {topicsactivitycards_metadata} set renderwidth = 6 where renderwidth = 20',
                      'update {topicsactivitycards_metadata} set renderwidth = 12  where renderwidth = 30',
                      'update {topicsactivitycards_metadata} set renderwidth = 8 where renderwidth = 40',
                      'update {topicsactivitycards_metadata} set renderwidth = 3 where renderwidth = 50',
                      'update {topicsactivitycards_metadata} set renderwidth = 9 where renderwidth = 60',
-                 ] as $sql) {
+                 ] as $sql
+        ) {
             $DB->execute($sql);
         }
 

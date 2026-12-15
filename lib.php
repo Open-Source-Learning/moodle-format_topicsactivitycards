@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Main library for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -31,26 +33,83 @@ use format_topicsactivitycards\metadata;
 defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/format/topics/lib.php');
 
+/**
+ * Main class for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class format_topicsactivitycards extends format_topics {
+    /**
+     * Section layout: use the course default.
+     */
     public const SECTIONLAYOUT_COURSEDEFAULT = 0;
+    /**
+     * Section layout: cards.
+     */
     public const SECTIONLAYOUT_CARDS = 10;
+    /**
+     * Section layout: list.
+     */
     public const SECTIONLAYOUT_LIST = 20;
+    /**
+     * Collapsible section: use the course default.
+     */
     public const SECTIONCOLLAPSIBLE_COURSEDEFAULT = 0;
+    /**
+     * Collapsible section: yes.
+     */
     public const SECTIONCOLLAPSIBLE_YES = 1;
+    /**
+     * Collapsible section: no.
+     */
     public const SECTIONCOLLAPSIBLE_NO = 10;
 
+    /**
+     * Section heading: use the course default.
+     */
     public const SECTIONHEADING_COURSEDEFAULT = 0;
+    /**
+     * Section heading: header.
+     */
     public const SECTIONHEADING_HEADER = 10;
+    /**
+     * Section heading: linked card.
+     */
     public const SECTIONHEADING_LINKEDCARD = 20;
 
+    /**
+     * View button: use the course default.
+     */
     public const VIEWBUTTON_COURSEDEFAULT = 0;
+    /**
+     * View button: show the activity name.
+     */
     public const VIEWBUTTON_ACTIVITYNAME = 10;
+    /**
+     * View button: show a view button.
+     */
     public const VIEWBUTTON_BUTTON = 20;
+    /**
+     * Section heading: card with contents.
+     */
     public const SECTIONHEADING_CARD_WITHCONTENTS = 30;
 
+    /**
+     * Page layout: fixed width.
+     */
     public const PAGELAYOUT_FIXEDWIDTH = 10;
+    /**
+     * Page layout: full width.
+     */
     public const PAGELAYOUT_FULLWIDTH = 20;
 
+    /**
+     * Add the full width body class to the page when required.
+     *
+     * @param moodle_page $page
+     */
     public function page_set_course(moodle_page $page) {
         global $PAGE;
 
@@ -61,6 +120,11 @@ class format_topicsactivitycards extends format_topics {
         }
     }
 
+    /**
+     * Course header, with the heading card, completion state and full-screen controls as configured.
+     *
+     * @return renderable|null
+     */
     public function course_header() {
         global $PAGE, $OUTPUT;
         $course = $this->get_course();
@@ -72,12 +136,10 @@ class format_topicsactivitycards extends format_topics {
             if (!empty($formatoptions['showhomepageheadingascard'])) {
                 return new coursehomeheader($course, $formatoptions);
             } else if (!empty($formatoptions['showcompletionstate']) && $course->enablecompletion) {
-                $PAGE->add_header_action
-                ($OUTPUT->render_from_template('format_topicsactivitycards/progress_doughnut', [
+                $PAGE->add_header_action($OUTPUT->render_from_template('format_topicsactivitycards/progress_doughnut', [
                     'showstatuspercentage' => true,
                     'statuspercentage' => number_format(\core_completion\progress::get_course_progress_percentage($course) ?? 0),
-                ])
-                );
+                    ]));
             }
         }
 
@@ -91,6 +153,12 @@ class format_topicsactivitycards extends format_topics {
         }
     }
 
+    /**
+     * Definitions of the additional options that this course format uses for the course.
+     *
+     * @param bool $foreditform
+     * @return array of options
+     */
     public function course_format_options($foreditform = false) {
         static $courseformatoptionsforedit = false;
         static $courseformatoptions = false;
@@ -149,8 +217,10 @@ class format_topicsactivitycards extends format_topics {
                     'element_attributes' => [
                         [
                             self::SECTIONHEADING_HEADER => get_string('sectionheading_header', 'format_topicsactivitycards'),
-                            self::SECTIONHEADING_LINKEDCARD => get_string('sectionheading_linkedcard', 'format_topicsactivitycards'),
-                            self::SECTIONHEADING_CARD_WITHCONTENTS => get_string('sectionheading_card_withcontents', 'format_topicsactivitycards'),
+                            self::SECTIONHEADING_LINKEDCARD =>
+                                get_string('sectionheading_linkedcard', 'format_topicsactivitycards'),
+                            self::SECTIONHEADING_CARD_WITHCONTENTS =>
+                                get_string('sectionheading_card_withcontents', 'format_topicsactivitycards'),
                         ],
                     ],
                 ];
@@ -272,6 +342,12 @@ class format_topicsactivitycards extends format_topics {
         }
     }
 
+    /**
+     * Definitions of the additional options that this course format uses for sections.
+     *
+     * @param bool $foreditform
+     * @return array of options
+     */
     public function section_format_options($foreditform = false): array {
         $retval = parent::section_format_options($foreditform);
 
@@ -285,7 +361,8 @@ class format_topicsactivitycards extends format_topics {
                     self::SECTIONHEADING_COURSEDEFAULT => get_string('coursedefault', 'format_topicsactivitycards'),
                     self::SECTIONHEADING_HEADER => get_string('sectionheading_header', 'format_topicsactivitycards'),
                     self::SECTIONHEADING_LINKEDCARD => get_string('sectionheading_linkedcard', 'format_topicsactivitycards'),
-                    self::SECTIONHEADING_CARD_WITHCONTENTS => get_string('sectionheading_card_withcontents', 'format_topicsactivitycards'),
+                    self::SECTIONHEADING_CARD_WITHCONTENTS =>
+                        get_string('sectionheading_card_withcontents', 'format_topicsactivitycards'),
                 ],
             ],
         ];
@@ -420,6 +497,13 @@ class format_topicsactivitycards extends format_topics {
         return $retval;
     }
 
+    /**
+     * Adds format options elements to the course or section edit form.
+     *
+     * @param MoodleQuickForm $mform form the elements are added to
+     * @param bool $forsection 'true' if this is a section edit form, 'false' if this is the course edit form
+     * @return array array of references to the added form elements
+     */
     public function create_edit_form_elements(&$mform, $forsection = false): array {
         global $DB;
 
@@ -431,18 +515,27 @@ class format_topicsactivitycards extends format_topics {
             $formatoptions = $this->get_format_options((int)$DB->get_field('course_sections', 'section', ['id' => $sectionid]));
 
             $values = new stdClass();
-            $values = file_prepare_standard_filemanager($values,
+            $values = file_prepare_standard_filemanager(
+                $values,
                 'sectioncardbackgroundimage',
                 format_topicsactivitycards_cardbackgroundimage_filemanageroptions(),
                 $coursecontext,
                 'format_topicsactivitycards',
                 'sectioncardbackgroundimage',
-                $sectionid);
+                $sectionid
+            );
 
             $values->overridesectionsummary = $formatoptions['overridesectionsummary'] ?? '';
             $values->overridesectionsummaryformat = $formatoptions['overridesectionsummaryformat'] ?? FORMAT_HTML;
-            $values = file_prepare_standard_editor($values, 'overridesectionsummary', $this->texteditoroptions(), $coursecontext, 'format_topicsactivitycards', 'overridesectionsummary',
-                $sectionid);
+            $values = file_prepare_standard_editor(
+                $values,
+                'overridesectionsummary',
+                $this->texteditoroptions(),
+                $coursecontext,
+                'format_topicsactivitycards',
+                'overridesectionsummary',
+                $sectionid
+            );
 
             unset($values->overridesectionsummary);
             unset($values->overridesectionsummaryformat);
@@ -453,7 +546,15 @@ class format_topicsactivitycards extends format_topics {
             $formatoptions = $this->get_format_options();
             $values->tactagsheader = $formatoptions['tactagsheader'] ?? '';
             $values->tactagsheaderformat = $formatoptions['tactagsheaderformat'] ?? FORMAT_HTML;
-            $values = file_prepare_standard_editor($values, 'tactagsheader', $this->texteditoroptions(), $coursecontext, 'format_topicsactivitycards', 'tactagsheader', 0);
+            $values = file_prepare_standard_editor(
+                $values,
+                'tactagsheader',
+                $this->texteditoroptions(),
+                $coursecontext,
+                'format_topicsactivitycards',
+                'tactagsheader',
+                0
+            );
 
             unset($values->tactagsheader);
             unset($values->tactagsheaderformat);
@@ -464,12 +565,27 @@ class format_topicsactivitycards extends format_topics {
         return $elements;
     }
 
+    /**
+     * Updates format options for a course.
+     *
+     * @param stdClass|array $data return value from moodleform::get_data() or array with data
+     * @param stdClass $oldcourse if this function is called from update_course() this object contains
+     *     the course data before the update
+     * @return bool whether there were any changes to the options values
+     */
     public function update_course_format_options($data, $oldcourse = null) {
         $coursecontext = context_course::instance($this->get_courseid());
 
         if (isset($data->tactagsheader_editor)) {
-            $data = file_postupdate_standard_editor($data, 'tactagsheader', $this->texteditoroptions(), $coursecontext, 'format_topicsactivitycards',
-                'tactagsheader', 0);
+            $data = file_postupdate_standard_editor(
+                $data,
+                'tactagsheader',
+                $this->texteditoroptions(),
+                $coursecontext,
+                'format_topicsactivitycards',
+                'tactagsheader',
+                0
+            );
             $data->tactagsheader_editor = $data->tactagsheader;
             unset($data->tactagsheader);
         }
@@ -477,6 +593,12 @@ class format_topicsactivitycards extends format_topics {
         return parent::update_course_format_options($data, $oldcourse);
     }
 
+    /**
+     * Updates format options for a section, saving the card image and editor files.
+     *
+     * @param stdClass|array $data return value from moodleform::get_data() or array with data
+     * @return bool whether there were any changes to the options values
+     */
     public function update_section_format_options($data): bool {
         $context = context_course::instance($this->courseid);
         $data = (object)$data;
@@ -489,13 +611,21 @@ class format_topicsactivitycards extends format_topics {
                 $context,
                 'format_topicsactivitycards',
                 'sectioncardbackgroundimage',
-                $data->id);
+                $data->id
+            );
             unset($data->sectioncardbackgroundimage_filemanager);
         }
 
         if (isset($data->overridesectionsummary_editor)) {
-            $data = file_postupdate_standard_editor($data, 'overridesectionsummary', $this->texteditoroptions(), $context, 'format_topicsactivitycards',
-                'overridesectionsummary', $data->id);
+            $data = file_postupdate_standard_editor(
+                $data,
+                'overridesectionsummary',
+                $this->texteditoroptions(),
+                $context,
+                'format_topicsactivitycards',
+                'overridesectionsummary',
+                $data->id
+            );
             $data->overridesectionsummary_editor = $data->overridesectionsummary;
             unset($data->overridesectionsummary);
         }
@@ -503,6 +633,13 @@ class format_topicsactivitycards extends format_topics {
         return parent::update_section_format_options($data);
     }
 
+    /**
+     * The URL to use for the specified course (with section).
+     *
+     * @param int|stdClass $section section number or null
+     * @param array $options options for view URL
+     * @return null|moodle_url
+     */
     public function get_view_url($section, $options = []) {
         if (array_key_exists('sr', $options) && !is_null($options['sr'])) {
             $sectionnum = $options['sr'];
@@ -531,10 +668,20 @@ class format_topicsactivitycards extends format_topics {
         return $url;
     }
 
+    /**
+     * Whether this format uses sections.
+     *
+     * @return bool
+     */
     public function uses_sections() {
         return true;
     }
 
+    /**
+     * Get the context to use for editors: the course, or the page context for a new course.
+     *
+     * @return context
+     */
     private function get_best_editing_context() {
         global $PAGE;
 
@@ -546,6 +693,8 @@ class format_topicsactivitycards extends format_topics {
     }
 
     /**
+     * Options for the editors used by this format.
+     *
      * @return array
      */
     public function texteditoroptions(): array {
@@ -558,6 +707,11 @@ class format_topicsactivitycards extends format_topics {
             'context' => $this->get_best_editing_context(), ];
     }
 
+    /**
+     * Whether this format allows activities to be indented.
+     *
+     * @return bool
+     */
     public function uses_indentation(): bool {
         return false;
     }
@@ -576,13 +730,21 @@ class format_topicsactivitycards extends format_topics {
         return $ajaxsupport;
     }
 
-    private $cm_metadatas = null;
+    /**
+     * @var metadata[]|null Card settings of the course modules, indexed by course module id.
+     */
+    private $cmmetadatas = null;
 
+    /**
+     * Get the card settings of the course modules in the course.
+     *
+     * @return metadata[] indexed by course module id
+     */
     public function get_cm_metadatas() {
         global $DB;
 
-        if (isset($this->cm_metadatas)) {
-            return $this->cm_metadatas;
+        if (isset($this->cmmetadatas)) {
+            return $this->cmmetadatas;
         }
 
         $relevantsections = [];
@@ -590,7 +752,7 @@ class format_topicsactivitycards extends format_topics {
         if (!empty($sectionnumber)) {
             $relevantsections[] = $sectionnumber;
         } else {
-            foreach ($this->get_sections() as $section){
+            foreach ($this->get_sections() as $section) {
                 $formatoptions = $this->get_format_options($section->section);
                 if ($formatoptions['sectionheading'] != self::SECTIONHEADING_LINKEDCARD) {
                     $relevantsections[] = $section->section;
@@ -598,29 +760,37 @@ class format_topicsactivitycards extends format_topics {
             }
         }
 
-        $this->cm_metadatas = [];
+        $this->cmmetadatas = [];
         $cminfos = get_fast_modinfo($this->course)->get_cms();
         if (!empty($cminfos)) {
-            list($insql, $params) = $DB->get_in_or_equal(array_keys($cminfos), SQL_PARAMS_NAMED);
+            [$insql, $params] = $DB->get_in_or_equal(array_keys($cminfos), SQL_PARAMS_NAMED);
             $sql = "cmid $insql";
             foreach (metadata::get_records_select($sql, $params) as $metadata) {
                 if (in_array($cminfos[$metadata->get('cmid')]->sectionnum, $relevantsections)) {
-                    $this->cm_metadatas[$metadata->get('cmid')] = $metadata;
+                    $this->cmmetadatas[$metadata->get('cmid')] = $metadata;
                 }
             }
         }
 
-        return $this->cm_metadatas;
+        return $this->cmmetadatas;
     }
 
-    private $cm_cardimages = null;
+    /**
+     * @var array|null Card image URLs of the course modules, indexed by course module id.
+     */
+    private $cmcardimages = null;
 
+    /**
+     * Get the card image URLs of the course modules in the course.
+     *
+     * @return moodle_url[] indexed by course module id
+     */
     public function get_cm_cardimages() {
-        if (isset($this->cm_cardimages)) {
-            return $this->cm_cardimages;
+        if (isset($this->cmcardimages)) {
+            return $this->cmcardimages;
         }
 
-        $this->cm_cardimages = [];
+        $this->cmcardimages = [];
         $contexts = context_course::instance($this->course->id)->get_child_contexts();
         $contextids = array_keys($contexts);
         $filerecords = $this->get_area_files($contextids, 'format_topicsactivitycards', 'cardbackgroundimage');
@@ -629,45 +799,78 @@ class format_topicsactivitycards extends format_topics {
             if ($file->get_filesize() == 0) {
                 continue;
             }
-            $imageurl = moodle_url::make_pluginfile_url($file->get_contextid(),
-                $file->get_component(), $file->get_filearea(), $file->get_itemid(), $file->get_filepath(),
-                $file->get_filename());
+            $imageurl = moodle_url::make_pluginfile_url(
+                $file->get_contextid(),
+                $file->get_component(),
+                $file->get_filearea(),
+                $file->get_itemid(),
+                $file->get_filepath(),
+                $file->get_filename()
+            );
             $imageurl = $imageurl->out();
 
-            $this->cm_cardimages[$contexts[$file->get_contextid()]->instanceid] = $imageurl;
+            $this->cmcardimages[$contexts[$file->get_contextid()]->instanceid] = $imageurl;
         }
 
-        return $this->cm_cardimages;
+        return $this->cmcardimages;
     }
 
+    /**
+     * @var array|null Card image URLs of the sections, indexed by section id.
+     */
     private $sectioncardimages = null;
 
+    /**
+     * Get the card image URLs of the sections in the course.
+     *
+     * @return moodle_url[] indexed by section id
+     */
     public function get_section_cardimages() {
-        if (isset($this->section_cardimages)) {
-            return $this->section_cardimages;
+        if (isset($this->sectioncardimages)) {
+            return $this->sectioncardimages;
         }
 
-        $this->section_cardimages = [];
+        $this->sectioncardimages = [];
 
         $fs = get_file_storage();
-        $filerecords = $fs->get_area_files(context_course::instance($this->course->id)->id, 'format_topicsactivitycards', 'sectioncardbackgroundimage', false, 'itemid', false);
+        $filerecords = $fs->get_area_files(
+            context_course::instance($this->course->id)->id,
+            'format_topicsactivitycards',
+            'sectioncardbackgroundimage',
+            false,
+            'itemid',
+            false
+        );
 
         foreach ($filerecords as $file) {
             if ($file->get_filesize() == 0) {
                 continue;
             }
-            $imageurl = moodle_url::make_pluginfile_url($file->get_contextid(),
-                $file->get_component(), $file->get_filearea(), $file->get_itemid(), $file->get_filepath(),
-                $file->get_filename());
+            $imageurl = moodle_url::make_pluginfile_url(
+                $file->get_contextid(),
+                $file->get_component(),
+                $file->get_filearea(),
+                $file->get_itemid(),
+                $file->get_filepath(),
+                $file->get_filename()
+            );
             $imageurl = $imageurl->out();
 
-            $this->section_cardimages[$file->get_itemid()] = $imageurl;
+            $this->sectioncardimages[$file->get_itemid()] = $imageurl;
         }
 
-        return $this->section_cardimages;
+        return $this->sectioncardimages;
     }
 
 
+    /**
+     * Get the files in a file area of several contexts in one query.
+     *
+     * @param int[] $contextids
+     * @param string $component
+     * @param string $filearea
+     * @return stored_file[] indexed by path name hash
+     */
     public function get_area_files($contextids, $component, $filearea) {
         global $DB;
         $result = [];
@@ -678,7 +881,7 @@ class format_topicsactivitycards extends format_topics {
 
         $fs = get_file_storage();
 
-        list($contextidsql, $params) = $DB->get_in_or_equal($contextids, SQL_PARAMS_NAMED);
+        [$contextidsql, $params] = $DB->get_in_or_equal($contextids, SQL_PARAMS_NAMED);
         $params['filearea'] = $filearea;
         $params['component'] = $component;
 
@@ -697,6 +900,13 @@ class format_topicsactivitycards extends format_topics {
         return $result;
     }
 
+    /**
+     * Get the SQL fields needed to create stored_file instances.
+     *
+     * @param string $filesprefix table prefix for the files table
+     * @param string $filesreferenceprefix table prefix for the files_reference table
+     * @return string
+     */
     private static function instance_sql_fields($filesprefix, $filesreferenceprefix) {
         // Note, these fieldnames MUST NOT overlap between the two tables,
         // else problems like MDL-33172 occur.
@@ -708,7 +918,7 @@ class format_topicsactivitycards extends format_topics {
             'reference'    => 'reference',
             'lastsync'     => 'referencelastsync', ];
 
-        // id is specifically named to prevent overlaping between the two tables.
+        // The id is specifically named to prevent overlaping between the two tables.
         $fields = [];
         $fields[] = $filesprefix . '.id AS id';
         foreach ($filefields as $field) {
@@ -722,6 +932,12 @@ class format_topicsactivitycards extends format_topics {
         return implode(', ', $fields);
     }
 
+    /**
+     * Get the column classes for a card of the given width at each breakpoint.
+     *
+     * @param int|null $renderwidth width in columns on medium screens and up
+     * @return string CSS classes
+     */
     public function normalise_render_width($renderwidth) {
         $renderwidth = $renderwidth ?? 4;
         $renderwidthsm = $renderwidth * 2 > 12 ? 12 : $renderwidth * 2;
@@ -729,6 +945,12 @@ class format_topicsactivitycards extends format_topics {
         return "col-$renderwidthxs col-sm-$renderwidthsm col-md-$renderwidth";
     }
 
+    /**
+     * Get the format options, with section options set to the course default resolved.
+     *
+     * @param int|section_info|stdClass|null $section
+     * @return array
+     */
     public function get_format_options($section = null) {
         $options = parent::get_format_options($section);
 
@@ -747,8 +969,16 @@ class format_topicsactivitycards extends format_topics {
         return $options;
     }
 
+    /**
+     * @var array|null The tags used for sorting on the course home page.
+     */
     private $tactags = null;
 
+    /**
+     * Get the tags used for sorting on the course home page.
+     *
+     * @return array
+     */
     public function get_tactags() {
         global $PAGE;
 
@@ -818,6 +1048,8 @@ class format_topicsactivitycards extends format_topics {
     }
 
     /**
+     * Options for choosing a Font Awesome icon.
+     *
      * @return array
      * @throws coding_exception
      */
@@ -846,11 +1078,18 @@ function format_topicsactivitycards_inplace_editable($itemtype, $itemid, $newval
     if ($itemtype === 'sectionname' || $itemtype === 'sectionnamenl') {
         $section = $DB->get_record_sql(
             'SELECT s.* FROM {course_sections} s JOIN {course} c ON s.course = c.id WHERE s.id = ? AND c.format = ?',
-            [$itemid, 'topicsactivitycards'], MUST_EXIST);
+            [$itemid, 'topicsactivitycards'],
+            MUST_EXIST
+        );
         return course_get_format($section->course)->inplace_editable_update_section_name($section, $itemtype, $newvalue);
     }
 }
 
+/**
+ * File manager options for card images.
+ *
+ * @return array
+ */
 function format_topicsactivitycards_cardbackgroundimage_filemanageroptions() {
     global $COURSE;
     return [
@@ -861,6 +1100,13 @@ function format_topicsactivitycards_cardbackgroundimage_filemanageroptions() {
     ];
 }
 
+/**
+ * Whether the card settings should be shown on the edit form of an activity in the given section.
+ *
+ * @param stdClass $course
+ * @param int|stdClass $section
+ * @return bool
+ */
 function format_topicsactivitycards_showcoursemoduleelements($course, $section) {
     if ($course->format !== 'topicsactivitycards') {
         return false;
@@ -917,15 +1163,31 @@ function format_topicsactivitycards_coursemodule_standard_elements($formwrapper,
 
     $form->addElement('advcheckbox', 'overlaycardimage', '', get_string('overlaycardimage', 'format_topicsactivitycards'));
 
-    $form->addElement('advcheckbox', 'cleanandtruncatedescription', '', get_string('cleanandtruncatedescription', 'format_topicsactivitycards'));
+    $form->addElement(
+        'advcheckbox',
+        'cleanandtruncatedescription',
+        '',
+        get_string('cleanandtruncatedescription', 'format_topicsactivitycards')
+    );
 
-    $form->addElement('filemanager', 'cardbackgroundimage_filemanager', get_string('cardimage', 'format_topicsactivitycards'), '',
-        format_topicsactivitycards_cardbackgroundimage_filemanageroptions());
+    $form->addElement(
+        'filemanager',
+        'cardbackgroundimage_filemanager',
+        get_string('cardimage', 'format_topicsactivitycards'),
+        '',
+        format_topicsactivitycards_cardbackgroundimage_filemanageroptions()
+    );
 
-    $form->addElement('autocomplete', 'fontawesomeicon', get_string('icon', 'format_topicsactivitycards'), format_topicsactivitycards::get_fontawesome_icon_options());
+    $form->addElement(
+        'autocomplete',
+        'fontawesomeicon',
+        get_string('icon', 'format_topicsactivitycards'),
+        format_topicsactivitycards::get_fontawesome_icon_options()
+    );
 
     $form->addElement('select', 'viewbutton', get_string('viewbutton', 'format_topicsactivitycards'), [
-        \format_topicsactivitycards::VIEWBUTTON_COURSEDEFAULT => get_string('viewbutton_coursedefault', 'format_topicsactivitycards'),
+        \format_topicsactivitycards::VIEWBUTTON_COURSEDEFAULT =>
+            get_string('viewbutton_coursedefault', 'format_topicsactivitycards'),
         \format_topicsactivitycards::VIEWBUTTON_ACTIVITYNAME => get_string('viewbutton_activityname', 'format_topicsactivitycards'),
         \format_topicsactivitycards::VIEWBUTTON_BUTTON => get_string('viewbutton_button', 'format_topicsactivitycards'),
     ]);
@@ -933,27 +1195,49 @@ function format_topicsactivitycards_coursemodule_standard_elements($formwrapper,
     $form->setDefault('viewbutton', \format_topicsactivitycards::VIEWBUTTON_COURSEDEFAULT);
 
     $values = $metadata->to_record();
-    $values = file_prepare_standard_filemanager($values,
+    $values = file_prepare_standard_filemanager(
+        $values,
         'cardbackgroundimage',
         format_topicsactivitycards_cardbackgroundimage_filemanageroptions(),
         $formwrapper->get_context(),
         'format_topicsactivitycards',
         'cardbackgroundimage',
-        0);
+        0
+    );
 
     $editoroptions = ['maxfiles' => EDITOR_UNLIMITED_FILES,
         'maxbytes' => $SITE->maxbytes, 'context' => $formwrapper->get_context(), ];
-    $form->addElement('editor', 'activitydescription_editor', get_string('activitydescription', 'format_topicsactivitycards'), null, $editoroptions);
+    $form->addElement(
+        'editor',
+        'activitydescription_editor',
+        get_string('activitydescription', 'format_topicsactivitycards'),
+        null,
+        $editoroptions
+    );
     $form->setType('activitydescription_editor', PARAM_CLEANHTML);
 
-    $values = file_prepare_standard_editor($values, 'activitydescription', $editoroptions, $formwrapper->get_context(), 'format_topicsactivitycards', 'activitydescription',
-        0);
+    $values = file_prepare_standard_editor(
+        $values,
+        'activitydescription',
+        $editoroptions,
+        $formwrapper->get_context(),
+        'format_topicsactivitycards',
+        'activitydescription',
+        0
+    );
 
     $form->addElement('editor', 'cardfooter_editor', get_string('cardfooter', 'format_topicsactivitycards'), null, $editoroptions);
     $form->setType('cardfooter_editor', PARAM_CLEANHTML);
 
-    $values = file_prepare_standard_editor($values, 'cardfooter', $editoroptions, $formwrapper->get_context(), 'format_topicsactivitycards', 'cardfooter',
-        0);
+    $values = file_prepare_standard_editor(
+        $values,
+        'cardfooter',
+        $editoroptions,
+        $formwrapper->get_context(),
+        'format_topicsactivitycards',
+        'cardfooter',
+        0
+    );
 
     $values->tacduration = $values->duration;
     unset($values->duration);
@@ -961,6 +1245,13 @@ function format_topicsactivitycards_coursemodule_standard_elements($formwrapper,
     $form->setDefaults((array)$values);
 }
 
+/**
+ * Save the card settings when an activity is saved.
+ *
+ * @param stdClass $data data from the module form
+ * @param stdClass $course
+ * @return stdClass
+ */
 function format_topicsactivitycards_coursemodule_edit_post_actions($data, $course) {
     global $SITE;
 
@@ -982,10 +1273,24 @@ function format_topicsactivitycards_coursemodule_edit_post_actions($data, $cours
 
     $editoroptions = ['maxfiles' => EDITOR_UNLIMITED_FILES,
         'maxbytes' => $SITE->maxbytes, 'context' => $context, ];
-    $data = file_postupdate_standard_editor($data, 'activitydescription', $editoroptions, $context, 'format_topicsactivitycards',
-        'activitydescription', 0);
-    $data = file_postupdate_standard_editor($data, 'cardfooter', $editoroptions, $context, 'format_topicsactivitycards',
-        'cardfooter', 0);
+    $data = file_postupdate_standard_editor(
+        $data,
+        'activitydescription',
+        $editoroptions,
+        $context,
+        'format_topicsactivitycards',
+        'activitydescription',
+        0
+    );
+    $data = file_postupdate_standard_editor(
+        $data,
+        'cardfooter',
+        $editoroptions,
+        $context,
+        'format_topicsactivitycards',
+        'cardfooter',
+        0
+    );
 
     $metadata = metadata::get_record(['cmid' => $data->coursemodule]);
 
@@ -1019,11 +1324,19 @@ function format_topicsactivitycards_coursemodule_edit_post_actions($data, $cours
         $context,
         'format_topicsactivitycards',
         'cardbackgroundimage',
-        0);
+        0
+    );
 
     return $data;
 }
 
+/**
+ * Validate the card settings on the activity edit form.
+ *
+ * @param moodleform_mod $formwrapper
+ * @param array $data
+ * @return array errors indexed by element name
+ */
 function format_topicsactivitycards_coursemodule_validation($formwrapper, $data) {
     if (!format_topicsactivitycards_showcoursemoduleelements($formwrapper->get_course(), $formwrapper->get_section())) {
         return [];
@@ -1042,6 +1355,17 @@ function format_topicsactivitycards_coursemodule_validation($formwrapper, $data)
     return $errors;
 }
 
+/**
+ * Serve the files from the format file areas.
+ *
+ * @param stdClass $course
+ * @param stdClass|null $cm
+ * @param context $context
+ * @param string $filearea
+ * @param array $args
+ * @param bool $forcedownload
+ * @return bool false if the file was not found, does not return if found
+ */
 function format_topicsactivitycards_pluginfile($course, $cm, context $context, $filearea, $args, $forcedownload) {
     $itemid = array_shift($args); // Ignore revision - designed to prevent caching problems only...
 
@@ -1056,8 +1380,13 @@ function format_topicsactivitycards_pluginfile($course, $cm, context $context, $
     send_stored_file($file, 0, 0, true);
 }
 
+/**
+ * Map the icons used by this plugin to Font Awesome icons.
+ *
+ * @return array
+ */
 function format_topicsactivitycards_get_fontawesome_icon_map() {
     return [
-        'format_topicsactivitycards:i/fullscreen' => 'fa-expand'
+        'format_topicsactivitycards:i/fullscreen' => 'fa-expand',
     ];
 }

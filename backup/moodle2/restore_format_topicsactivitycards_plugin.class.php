@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Restore support for the activity cards course format.
+ *
  * @package format_topicsactivitycards
  * @author Andrew Hancox <andrewdchancox@googlemail.com>
  * @author Open Source Learning <enquiries@opensourcelearning.co.uk>
@@ -23,9 +25,14 @@
  * @copyright 2021, Andrew Hancox
  */
 
-defined('MOODLE_INTERNAL') || die();
 
-
+/**
+ * Restore support for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
     /** @var int */
     protected $originalnumsections = 0;
@@ -53,11 +60,14 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
         // Since this method is executed before the restore we can do some pre-checks here.
         // In case of merging backup into existing course find the current number of sections.
         $target = $this->step->get_task()->get_target();
-        if (($target == backup::TARGET_CURRENT_ADDING || $target == backup::TARGET_EXISTING_ADDING) &&
-                $this->need_restore_numsections()) {
+        if (
+            ($target == backup::TARGET_CURRENT_ADDING || $target == backup::TARGET_EXISTING_ADDING) &&
+                $this->need_restore_numsections()
+        ) {
             $maxsection = $DB->get_field_sql(
-                    'SELECT max(section) FROM {course_sections} WHERE course = ?',
-                    [$this->step->get_task()->get_courseid()]);
+                'SELECT max(section) FROM {course_sections} WHERE course = ?',
+                [$this->step->get_task()->get_courseid()]
+            );
             $this->originalnumsections = (int)$maxsection;
         }
 
@@ -68,16 +78,23 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
      * Dummy process method
      */
     public function process_dummy_course() {
-
     }
 
+    /**
+     * Returns the paths to be handled by the plugin at module level.
+     *
+     * @return restore_path_element[]
+     */
     public function define_module_plugin_structure() {
         return [new restore_path_element('metadata', $this->get_pathfor('/metadata'))];
     }
 
     /**
-     * Process the 'plugin_format_topicsactivitycards_course' element within the 'course' element in the 'course.xml' file in the '/course'
+     * Process the 'plugin_format_topicsactivitycards_course' element within the 'course' element in the 'course.xml' file
+     * in the '/course'
      * folder of the zipped backup 'mbz' file.
+     *
+     * @param array|stdClass $data the card settings of the module
      */
     public function process_metadata($data) {
         global $DB;
@@ -91,14 +108,21 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
             return;
         }
 
-        $data->cmid = $this->get_mappingid('course_module', $data->cmid );
+        $data->cmid = $this->get_mappingid('course_module', $data->cmid);
         if (!$DB->insert_record('topicsactivitycards_metadata', $data)) {
-            throw new moodle_exception('invalidrecordid', 'format_topicsactivitycards', '',
-                    'Could not set summary status. topicsactivitycards format database is not ready. An admin must visit the notifications section.');
+            throw new moodle_exception(
+                'invalidrecordid',
+                'format_topicsactivitycards',
+                '',
+                'Could not set summary status. topicsactivitycards format database is not ready. ' .
+                    'An admin must visit the notifications section.'
+            );
         }
-
     }
 
+    /**
+     * Restore the files of the module card settings.
+     */
     public function after_restore_module() {
         $this->add_related_files('format_topicsactivitycards', 'cardbackgroundimage', null);
     }

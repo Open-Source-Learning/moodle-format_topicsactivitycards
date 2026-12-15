@@ -1,5 +1,5 @@
 @format @format_topicsactivitycards
-Feature: Sections can be edited and deleted in custom sections format
+Feature: Sections can be edited and deleted in activity cards format
   In order to rearrange my course contents
   As a teacher
   I need to edit and delete sections
