@@ -76,11 +76,11 @@ class cmitem extends cmitem_base {
 
         if (!empty($metadata)) {
             if (empty($metadata->get('activitydescription'))) {
-                // For none label activities, strip html from the description.
+                // For none label activities, strip html from the description. Width!
                 if (
                     !empty($metadata->get('cleanandtruncatedescription')) &&
                     strlen($model->cmformat->altcontent) > 1000
-                ) { // Width!
+                ) {
                     $model->cmformat->altcontent = shorten_text(strip_tags($model->cmformat->altcontent), 1000);
                 }
             } else {
