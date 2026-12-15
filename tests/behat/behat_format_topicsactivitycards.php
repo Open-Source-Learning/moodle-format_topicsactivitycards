@@ -163,7 +163,9 @@ class behat_format_topicsactivitycards extends behat_base {
             }
             foreach ($row as $name => $value) {
                 if ($name === 'image') {
-                    $this->store_card_image(context_module::instance($cm->id)->id, 'cardbackgroundimage', 0, $value);
+                    if ($value !== '') {
+                        $this->store_card_image(context_module::instance($cm->id)->id, 'cardbackgroundimage', 0, $value);
+                    }
                 } else if ($name === 'activitydescription' || $name === 'cardfooter') {
                     $metadata->set($name, $value);
                     $metadata->set("{$name}format", FORMAT_HTML);
@@ -180,8 +182,8 @@ class behat_format_topicsactivitycards extends behat_base {
      * Set the card format options of sections.
      *
      * The course column holds the course's short name and the section column the section number. The other columns are
-     * the section's format options, such as sectionlayout, sectionheading, renderwidth, tactags,
-     * sectioncardbackgroundvideo and image (the name of an image in tests/fixtures/cards).
+     * the section's name and summary, and its format options, such as sectionlayout, sectionheading, renderwidth,
+     * tactags, sectioncardbackgroundvideo and image (the name of an image in tests/fixtures/cards).
      *
      * @Given /^the following activity cards section options exist:$/
      * @param TableNode $data The section options.
@@ -197,7 +199,12 @@ class behat_format_topicsactivitycards extends behat_base {
 
             $options = ['id' => $section->id];
             foreach ($row as $name => $value) {
-                if ($name === 'image') {
+                if ($name === 'name' || $name === 'summary') {
+                    $DB->set_field('course_sections', $name, $value, ['id' => $section->id]);
+                    rebuild_course_cache($course->id, true);
+                } else if ($name === 'image' && $value === '') {
+                    continue;
+                } else if ($name === 'image') {
                     $this->store_card_image(
                         context_course::instance($course->id)->id,
                         'sectioncardbackgroundimage',
