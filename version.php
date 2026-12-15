@@ -28,7 +28,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'format_topicsactivitycards';
-$plugin->release = '1.1.0';
-$plugin->version = 2025062004;
-$plugin->requires = 2024100701;
+$plugin->release = '2.0.0';
+$plugin->version = 2025121500;
+$plugin->requires = 2025100600;
+$plugin->supported = [501, 503];
 $plugin->maturity = MATURITY_STABLE;
