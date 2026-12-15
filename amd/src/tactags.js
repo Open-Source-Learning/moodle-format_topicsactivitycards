@@ -30,24 +30,24 @@ define(['jquery'], function($) {
                 var sender = $(e.target);
                 var tagid = sender.data('tagid');
 
-                if (sender.hasClass('badge-success')) {
-                    sender.toggleClass('badge-success', false);
-                    sender.toggleClass('badge-info', true);
+                if (sender.hasClass('text-bg-success')) {
+                    sender.toggleClass('text-bg-success', false);
+                    sender.toggleClass('text-bg-info', true);
 
                     // If there is a tag still selected then hide de-selected option.
-                    if ($('.tactaglozenge.badge-success').length) {
+                    if ($('.tactaglozenge.text-bg-success').length) {
                         $('[data-tactag-' + tagid + '="1"]').toggleClass('d-none', true);
                     } else { // Otherwise show everything.
                         $('.tactaggable').toggleClass('d-none', false);
                     }
                 } else {
                     // If there is no other tag selected then hide everything first.
-                    if (!$('.tactaglozenge.badge-success').length) {
+                    if (!$('.tactaglozenge.text-bg-success').length) {
                         $('.tactaggable').toggleClass('d-none', true);
                     }
 
-                    sender.toggleClass('badge-success', true);
-                    sender.toggleClass('badge-info', false);
+                    sender.toggleClass('text-bg-success', true);
+                    sender.toggleClass('text-bg-info', false);
 
                     // If we're showing an activity then make sure the wrapping section is visible.
                     $('[data-tactag-' + tagid + '="1"]').parents('.tactaggable').toggleClass('d-none', false);
