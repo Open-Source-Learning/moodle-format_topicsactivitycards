@@ -63,7 +63,7 @@ class renderer extends section_renderer {
         }
 
         if (
-            !empty($renderable->format_options['showcompletionstate'])
+            !empty($renderable->formatoptions['showcompletionstate'])
             && $renderable->course->enablecompletion
         ) {
             $model->showstatuspercentage = true;

@@ -29,6 +29,6 @@ class coursehomeheader implements \renderable {
 
     public function __construct(\stdClass $course, $formatoptions) {
         $this->course = $course;
-        $this->format_options = $formatoptions;
+        $this->formatoptions = $formatoptions;
     }
 }
