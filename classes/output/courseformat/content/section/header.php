@@ -27,7 +27,6 @@
 
 namespace format_topicsactivitycards\output\courseformat\content\section;
 
-
 use core_courseformat\output\local\content\section\header as header_base;
 use format_topicsactivitycards;
 
