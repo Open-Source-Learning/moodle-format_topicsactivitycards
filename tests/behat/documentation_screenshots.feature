@@ -161,3 +161,41 @@ Feature: Walk through the activity cards course format
     And I press "Enter"
     Then "Toggle full-screen" "button" should exist
     And I save an activity cards screenshot "scorm" of "#page" "css_element"
+
+  Scenario: Show every layout on one course page
+    Given the following "courses" exist:
+      | fullname        | shortname | format              | numsections | initsections | sectionlayout | sectionheading | enablecompletion | showcompletionstate |
+      | Staff induction | INDUCT    | topicsactivitycards | 4           | 1            | 10            | 20             | 1                | 1                   |
+    And the following "course enrolments" exist:
+      | user     | course | role    |
+      | slearner | INDUCT | student |
+    And the following activity cards section options exist:
+      | course | section | name              | summary                                            | image       | renderwidth | tactags   | sectionheading     | sectionlayout |
+      | INDUCT | 0       | Before you start  | <p>Two things to do before your first day.</p>     | certificate | 4           |           | card with contents | list          |
+      | INDUCT | 1       | Fire safety       | <p>Spot the hazards and know where to go.</p>      | hazards     | 4           | Essential | linked card        | cards         |
+      | INDUCT | 2       | Health and safety | <p>Looking after yourself and your colleagues.</p> | welcome     | 4           | Essential | linked card        | cards         |
+      | INDUCT | 3       | Your first week   | <p>Everything you need for your first week.</p>    |             | 12          | Practical | card with contents | cards         |
+      | INDUCT | 4       | Meet the team     | <p>Who's who, and how to get in touch.</p>         |             | 12          | Practical | header             | cards         |
+    And the following "activities" exist:
+      | activity | course | section | name                  | idnumber | intro                                          | showdescription | completion | completionview |
+      | page     | INDUCT | 0       | Sign your contract    | contract | Sign and return it to HR.                      | 1               | 2          | 1              |
+      | page     | INDUCT | 0       | Set up your account   | account  | Choose a password and set up two-step login.   | 1               | 2          | 1              |
+      | page     | INDUCT | 1       | Raising the alarm     | ialarm   | How to raise the alarm, and who to call.       | 1               | 2          | 1              |
+      | page     | INDUCT | 2       | Working at a desk     | desk     | Setting up your chair and screen.              | 1               | 2          | 1              |
+      | page     | INDUCT | 3       | Welcome from the head | welcome  | A short video from our head of college.        | 1               | 2          | 1              |
+      | page     | INDUCT | 3       | Staff handbook        | handbook | Our policies, in one place.                    | 1               | 2          | 1              |
+      | quiz     | INDUCT | 3       | Induction quiz        | iquiz    | Ten questions on your first week.              | 1               | 2          | 1              |
+      | page     | INDUCT | 4       | Your line manager     | manager  | Book your first one-to-one.                    | 1               | 2          | 1              |
+      | page     | INDUCT | 4       | IT and facilities     | it       | Where to go for help with equipment and rooms. | 1               | 2          | 1              |
+    And the following activity cards exist:
+      | activity | image      | duration | renderwidth | cardfooter           | viewbutton    | fontawesomeicon |
+      | welcome  | welcome    | 300      | 4           | <p>Video</p>         | button        |                 |
+      | handbook |            | 1200     | 4           | <p>PDF to keep</p>   | button        | core:i/report   |
+      | iquiz    | quiz       | 900      | 4           | <p>Ten questions</p> | button        |                 |
+      | manager  | equipment  | 600      | 6           | <p>Book online</p>   | activity name |                 |
+      | it       | evacuation | 300      | 6           | <p>Short read</p>    | activity name |                 |
+    When I am on the "Staff induction" course page logged in as slearner
+    Then I should see "Sign your contract"
+    And I should see "Staff handbook"
+    And I should see "IT and facilities"
+    And I save an activity cards screenshot "every-layout" of "#region-main" "css_element"
