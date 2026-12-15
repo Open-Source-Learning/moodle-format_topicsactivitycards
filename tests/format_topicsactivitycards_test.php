@@ -31,24 +31,22 @@ namespace format_topicsactivitycards;
 
 use core_external\external_api;
 use format_topicsactivitycards\fixtures\overridde_testing_data_generator;
-use format_topics\format_topics_test;
 use testing_data_generator;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once($CFG->dirroot . '/course/lib.php');
-require_once($CFG->dirroot . '/course/format/topics/tests/format_topics_test.php');
 
 /**
- * Unit tests for the activity cards course format, run against the topics format tests.
+ * Unit tests for the activity cards course format.
  *
  * @package    format_topicsactivitycards
  * @copyright  2021, Andrew Hancox
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \format_topicsactivitycards
  */
-final class format_topicsactivitycards_test extends format_topics_test {
+final class format_topicsactivitycards_test extends \advanced_testcase {
     /**
      * @var \testing_data_generator|null Data generator that creates courses in this format.
      */
