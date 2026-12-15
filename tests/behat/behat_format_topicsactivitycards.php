@@ -355,6 +355,49 @@ class behat_format_topicsactivitycards extends behat_base {
     }
 
     /**
+     * Save the structure of part of the page, for comparing the markup between Moodle versions.
+     *
+     * Each element is written on its own line, indented by its depth, as its tag name followed by its classes in
+     * alphabetical order. Text, ids and other attributes are left out, as they change from one run to the next. Like
+     * the screenshot step, this only does anything when FORMAT_TOPICSACTIVITYCARDS_SCREENSHOT_DIR is set.
+     *
+     * @Then /^I save the activity cards markup "(?P<name>[^"]*)" of "(?P<element>(?:[^"]|\\")*)" "(?P<selectortype>[^"]*)"$/
+     * @param string $name The file name, without its extension.
+     * @param string $element The element to save.
+     * @param string $selectortype The type of selector the element is given as.
+     */
+    public function i_save_the_activity_cards_markup_of(string $name, string $element, string $selectortype): void {
+        if (!getenv('FORMAT_TOPICSACTIVITYCARDS_SCREENSHOT_DIR') || !$this->running_javascript()) {
+            return;
+        }
+
+        $node = $this->get_selected_node($selectortype, $element);
+        $this->wait_for_pending_js();
+
+        $webdriver = $this->getSession()->getDriver()->getWebDriver();
+        $skeleton = $webdriver->executeScript(
+            'const lines = [];
+            const walk = (el, depth) => {
+                if (["SCRIPT", "STYLE", "SVG", "svg", "TEMPLATE"].includes(el.tagName)) {
+                    return;
+                }
+                const classes = [...el.classList].sort().map(c => "." + c).join("");
+                lines.push("  ".repeat(depth) + el.tagName.toLowerCase() + classes);
+                [...el.children].forEach(child => walk(child, depth + 1));
+            };
+            walk(arguments[0], 0);
+            return lines.join("\n") + "\n";',
+            [$webdriver->findElement(WebDriverBy::xpath($node->getXpath()))]
+        );
+
+        $dir = rtrim(getenv('FORMAT_TOPICSACTIVITYCARDS_SCREENSHOT_DIR'), '/');
+        if (!is_dir($dir)) {
+            mkdir($dir, 0777, true);
+        }
+        file_put_contents("{$dir}/{$name}.txt", $skeleton);
+    }
+
+    /**
      * Set the size of the emulated screen.
      *
      * @param ChromeDevToolsDriver $devtools The DevTools driver.
