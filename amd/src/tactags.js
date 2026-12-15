@@ -21,10 +21,10 @@
  * @copyright 2021, Andrew Hancox
  */
 
-define(['jquery'], function ($) {
+define(['jquery'], function($) {
     return {
-        init: function () {
-            $('body').on('click', '.tactaglozenge', function (e) {
+        init: function() {
+            $('body').on('click', '.tactaglozenge', function(e) {
                 e.preventDefault();
 
                 var sender = $(e.target);
@@ -34,13 +34,15 @@ define(['jquery'], function ($) {
                     sender.toggleClass('badge-success', false);
                     sender.toggleClass('badge-info', true);
 
-                    if ($('.tactaglozenge.badge-success').length) { //If there is a tag still selected then hide de-selected option.
+                    // If there is a tag still selected then hide de-selected option.
+                    if ($('.tactaglozenge.badge-success').length) {
                         $('[data-tactag-' + tagid + '="1"]').toggleClass('d-none', true);
-                    } else { //Otherwise show everything.
+                    } else { // Otherwise show everything.
                         $('.tactaggable').toggleClass('d-none', false);
                     }
                 } else {
-                    if (!$('.tactaglozenge.badge-success').length) { //If there is no other tag selected then hide everything first.
+                    // If there is no other tag selected then hide everything first.
+                    if (!$('.tactaglozenge.badge-success').length) {
                         $('.tactaggable').toggleClass('d-none', true);
                     }
 
