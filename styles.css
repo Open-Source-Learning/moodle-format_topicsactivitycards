@@ -27,6 +27,55 @@
   border: 0 !important;
   padding: 1em;
 }
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper > .activity-item:not(.viewbutton) {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.75rem;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper > .activity-item > .course-description-item {
+  margin-top: auto;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper > .activity-item > .course-description-item > :last-child {
+  margin-bottom: 0;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper > .activity-item.viewbutton {
+  padding-top: 0;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper {
+  position: relative;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper .icon-size-7 {
+  aspect-ratio: 16/9;
+  align-items: center;
+  padding: 0 !important;
+  background: #f1f3f5;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  container-type: inline-size;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper .icon-size-7 .icon {
+  width: auto;
+  height: auto;
+  margin: 0;
+  font-size: 24cqi;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper .icon-size-7 + div {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .activity.tac-container > .activity-inner-wrapper .icon-size-7 + div .tac-card-duration-circle {
+  height: 3.5rem;
+  width: 3.5rem;
+  line-height: 1;
+}
 .format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .hidesummary .section-summary-activities {
   display: none;
 }
