@@ -598,13 +598,13 @@ class format_topicsactivitycards extends format_topics {
         return $ajaxsupport;
     }
 
-    private $cm_metadatas = null;
+    private $cmmetadatas = null;
 
     public function get_cm_metadatas() {
         global $DB;
 
-        if (isset($this->cm_metadatas)) {
-            return $this->cm_metadatas;
+        if (isset($this->cmmetadatas)) {
+            return $this->cmmetadatas;
         }
 
         $relevantsections = [];
@@ -620,29 +620,29 @@ class format_topicsactivitycards extends format_topics {
             }
         }
 
-        $this->cm_metadatas = [];
+        $this->cmmetadatas = [];
         $cminfos = get_fast_modinfo($this->course)->get_cms();
         if (!empty($cminfos)) {
             [$insql, $params] = $DB->get_in_or_equal(array_keys($cminfos), SQL_PARAMS_NAMED);
             $sql = "cmid $insql";
             foreach (metadata::get_records_select($sql, $params) as $metadata) {
                 if (in_array($cminfos[$metadata->get('cmid')]->sectionnum, $relevantsections)) {
-                    $this->cm_metadatas[$metadata->get('cmid')] = $metadata;
+                    $this->cmmetadatas[$metadata->get('cmid')] = $metadata;
                 }
             }
         }
 
-        return $this->cm_metadatas;
+        return $this->cmmetadatas;
     }
 
-    private $cm_cardimages = null;
+    private $cmcardimages = null;
 
     public function get_cm_cardimages() {
-        if (isset($this->cm_cardimages)) {
-            return $this->cm_cardimages;
+        if (isset($this->cmcardimages)) {
+            return $this->cmcardimages;
         }
 
-        $this->cm_cardimages = [];
+        $this->cmcardimages = [];
         $contexts = context_course::instance($this->course->id)->get_child_contexts();
         $contextids = array_keys($contexts);
         $filerecords = $this->get_area_files($contextids, 'format_topicsactivitycards', 'cardbackgroundimage');
@@ -661,10 +661,10 @@ class format_topicsactivitycards extends format_topics {
             );
             $imageurl = $imageurl->out();
 
-            $this->cm_cardimages[$contexts[$file->get_contextid()]->instanceid] = $imageurl;
+            $this->cmcardimages[$contexts[$file->get_contextid()]->instanceid] = $imageurl;
         }
 
-        return $this->cm_cardimages;
+        return $this->cmcardimages;
     }
 
     private $sectioncardimages = null;
