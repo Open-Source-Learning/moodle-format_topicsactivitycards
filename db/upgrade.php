@@ -25,6 +25,12 @@
  * @copyright 2021, Andrew Hancox
  */
 
+/**
+ * Upgrade the activity cards course format.
+ *
+ * @param int $oldversion the version we are upgrading from
+ * @return bool
+ */
 function xmldb_format_topicsactivitycards_upgrade($oldversion) {
     global $DB;
 

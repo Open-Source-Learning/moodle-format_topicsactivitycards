@@ -30,7 +30,20 @@ namespace format_topicsactivitycards\output\courseformat\content\section;
 use core_courseformat\output\local\content\section\cmitem as cmitem_base;
 use core_tag_tag;
 
+/**
+ * Course module item output, adding the card settings of the activity.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class cmitem extends cmitem_base {
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param \renderer_base $output typically, the renderer that's calling this function
+     * @return \stdClass data context for a mustache template
+     */
     public function export_for_template(\renderer_base $output): \stdClass {
         $model = parent::export_for_template($output);
         $format = $this->format;
@@ -137,6 +150,12 @@ class cmitem extends cmitem_base {
         return $model;
     }
 
+    /**
+     * Returns the output class template path.
+     *
+     * @param \renderer_base $renderer typically, the renderer that's calling this function
+     * @return string the template path
+     */
     public function get_template_name(\renderer_base $renderer): string {
         return "format_topicsactivitycards/local/content/section/cmitem";
     }

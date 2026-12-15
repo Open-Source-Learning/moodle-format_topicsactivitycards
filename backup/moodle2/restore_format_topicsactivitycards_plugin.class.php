@@ -26,6 +26,13 @@
  */
 
 
+/**
+ * Restore support for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
     /** @var int */
     protected $originalnumsections = 0;
@@ -73,6 +80,11 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
     public function process_dummy_course() {
     }
 
+    /**
+     * Returns the paths to be handled by the plugin at module level.
+     *
+     * @return restore_path_element[]
+     */
     public function define_module_plugin_structure() {
         return [new restore_path_element('metadata', $this->get_pathfor('/metadata'))];
     }
@@ -106,6 +118,9 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
         }
     }
 
+    /**
+     * Restore the files of the module card settings.
+     */
     public function after_restore_module() {
         $this->add_related_files('format_topicsactivitycards', 'cardbackgroundimage', null);
     }

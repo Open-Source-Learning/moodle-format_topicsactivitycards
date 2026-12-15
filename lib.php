@@ -33,26 +33,83 @@ use format_topicsactivitycards\metadata;
 defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/format/topics/lib.php');
 
+/**
+ * Main class for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class format_topicsactivitycards extends format_topics {
+    /**
+     * Section layout: use the course default.
+     */
     public const SECTIONLAYOUT_COURSEDEFAULT = 0;
+    /**
+     * Section layout: cards.
+     */
     public const SECTIONLAYOUT_CARDS = 10;
+    /**
+     * Section layout: list.
+     */
     public const SECTIONLAYOUT_LIST = 20;
+    /**
+     * Collapsible section: use the course default.
+     */
     public const SECTIONCOLLAPSIBLE_COURSEDEFAULT = 0;
+    /**
+     * Collapsible section: yes.
+     */
     public const SECTIONCOLLAPSIBLE_YES = 1;
+    /**
+     * Collapsible section: no.
+     */
     public const SECTIONCOLLAPSIBLE_NO = 10;
 
+    /**
+     * Section heading: use the course default.
+     */
     public const SECTIONHEADING_COURSEDEFAULT = 0;
+    /**
+     * Section heading: header.
+     */
     public const SECTIONHEADING_HEADER = 10;
+    /**
+     * Section heading: linked card.
+     */
     public const SECTIONHEADING_LINKEDCARD = 20;
 
+    /**
+     * View button: use the course default.
+     */
     public const VIEWBUTTON_COURSEDEFAULT = 0;
+    /**
+     * View button: show the activity name.
+     */
     public const VIEWBUTTON_ACTIVITYNAME = 10;
+    /**
+     * View button: show a view button.
+     */
     public const VIEWBUTTON_BUTTON = 20;
+    /**
+     * Section heading: card with contents.
+     */
     public const SECTIONHEADING_CARD_WITHCONTENTS = 30;
 
+    /**
+     * Page layout: fixed width.
+     */
     public const PAGELAYOUT_FIXEDWIDTH = 10;
+    /**
+     * Page layout: full width.
+     */
     public const PAGELAYOUT_FULLWIDTH = 20;
 
+    /**
+     * Add the full width body class to the page when required.
+     *
+     * @param moodle_page $page
+     */
     public function page_set_course(moodle_page $page) {
         global $PAGE;
 
@@ -63,6 +120,11 @@ class format_topicsactivitycards extends format_topics {
         }
     }
 
+    /**
+     * Course header, with the heading card, completion state and full-screen controls as configured.
+     *
+     * @return renderable|null
+     */
     public function course_header() {
         global $PAGE, $OUTPUT;
         $course = $this->get_course();
@@ -91,6 +153,12 @@ class format_topicsactivitycards extends format_topics {
         }
     }
 
+    /**
+     * Definitions of the additional options that this course format uses for the course.
+     *
+     * @param bool $foreditform
+     * @return array of options
+     */
     public function course_format_options($foreditform = false) {
         static $courseformatoptionsforedit = false;
         static $courseformatoptions = false;
@@ -274,6 +342,12 @@ class format_topicsactivitycards extends format_topics {
         }
     }
 
+    /**
+     * Definitions of the additional options that this course format uses for sections.
+     *
+     * @param bool $foreditform
+     * @return array of options
+     */
     public function section_format_options($foreditform = false): array {
         $retval = parent::section_format_options($foreditform);
 
@@ -423,6 +497,13 @@ class format_topicsactivitycards extends format_topics {
         return $retval;
     }
 
+    /**
+     * Adds format options elements to the course or section edit form.
+     *
+     * @param MoodleQuickForm $mform form the elements are added to
+     * @param bool $forsection 'true' if this is a section edit form, 'false' if this is the course edit form
+     * @return array array of references to the added form elements
+     */
     public function create_edit_form_elements(&$mform, $forsection = false): array {
         global $DB;
 
@@ -484,6 +565,14 @@ class format_topicsactivitycards extends format_topics {
         return $elements;
     }
 
+    /**
+     * Updates format options for a course.
+     *
+     * @param stdClass|array $data return value from moodleform::get_data() or array with data
+     * @param stdClass $oldcourse if this function is called from update_course() this object contains
+     *     the course data before the update
+     * @return bool whether there were any changes to the options values
+     */
     public function update_course_format_options($data, $oldcourse = null) {
         $coursecontext = context_course::instance($this->get_courseid());
 
@@ -504,6 +593,12 @@ class format_topicsactivitycards extends format_topics {
         return parent::update_course_format_options($data, $oldcourse);
     }
 
+    /**
+     * Updates format options for a section, saving the card image and editor files.
+     *
+     * @param stdClass|array $data return value from moodleform::get_data() or array with data
+     * @return bool whether there were any changes to the options values
+     */
     public function update_section_format_options($data): bool {
         $context = context_course::instance($this->courseid);
         $data = (object)$data;
@@ -538,6 +633,13 @@ class format_topicsactivitycards extends format_topics {
         return parent::update_section_format_options($data);
     }
 
+    /**
+     * The URL to use for the specified course (with section).
+     *
+     * @param int|stdClass $section section number or null
+     * @param array $options options for view URL
+     * @return null|moodle_url
+     */
     public function get_view_url($section, $options = []) {
         if (array_key_exists('sr', $options) && !is_null($options['sr'])) {
             $sectionnum = $options['sr'];
@@ -566,10 +668,20 @@ class format_topicsactivitycards extends format_topics {
         return $url;
     }
 
+    /**
+     * Whether this format uses sections.
+     *
+     * @return bool
+     */
     public function uses_sections() {
         return true;
     }
 
+    /**
+     * Get the context to use for editors: the course, or the page context for a new course.
+     *
+     * @return context
+     */
     private function get_best_editing_context() {
         global $PAGE;
 
@@ -581,6 +693,8 @@ class format_topicsactivitycards extends format_topics {
     }
 
     /**
+     * Options for the editors used by this format.
+     *
      * @return array
      */
     public function texteditoroptions(): array {
@@ -593,6 +707,11 @@ class format_topicsactivitycards extends format_topics {
             'context' => $this->get_best_editing_context(), ];
     }
 
+    /**
+     * Whether this format allows activities to be indented.
+     *
+     * @return bool
+     */
     public function uses_indentation(): bool {
         return false;
     }
@@ -611,8 +730,16 @@ class format_topicsactivitycards extends format_topics {
         return $ajaxsupport;
     }
 
+    /**
+     * @var metadata[]|null Card settings of the course modules, indexed by course module id.
+     */
     private $cmmetadatas = null;
 
+    /**
+     * Get the card settings of the course modules in the course.
+     *
+     * @return metadata[] indexed by course module id
+     */
     public function get_cm_metadatas() {
         global $DB;
 
@@ -648,8 +775,16 @@ class format_topicsactivitycards extends format_topics {
         return $this->cmmetadatas;
     }
 
+    /**
+     * @var array|null Card image URLs of the course modules, indexed by course module id.
+     */
     private $cmcardimages = null;
 
+    /**
+     * Get the card image URLs of the course modules in the course.
+     *
+     * @return moodle_url[] indexed by course module id
+     */
     public function get_cm_cardimages() {
         if (isset($this->cmcardimages)) {
             return $this->cmcardimages;
@@ -680,8 +815,16 @@ class format_topicsactivitycards extends format_topics {
         return $this->cmcardimages;
     }
 
+    /**
+     * @var array|null Card image URLs of the sections, indexed by section id.
+     */
     private $sectioncardimages = null;
 
+    /**
+     * Get the card image URLs of the sections in the course.
+     *
+     * @return moodle_url[] indexed by section id
+     */
     public function get_section_cardimages() {
         if (isset($this->sectioncardimages)) {
             return $this->sectioncardimages;
@@ -720,6 +863,14 @@ class format_topicsactivitycards extends format_topics {
     }
 
 
+    /**
+     * Get the files in a file area of several contexts in one query.
+     *
+     * @param int[] $contextids
+     * @param string $component
+     * @param string $filearea
+     * @return stored_file[] indexed by path name hash
+     */
     public function get_area_files($contextids, $component, $filearea) {
         global $DB;
         $result = [];
@@ -749,6 +900,13 @@ class format_topicsactivitycards extends format_topics {
         return $result;
     }
 
+    /**
+     * Get the SQL fields needed to create stored_file instances.
+     *
+     * @param string $filesprefix table prefix for the files table
+     * @param string $filesreferenceprefix table prefix for the files_reference table
+     * @return string
+     */
     private static function instance_sql_fields($filesprefix, $filesreferenceprefix) {
         // Note, these fieldnames MUST NOT overlap between the two tables,
         // else problems like MDL-33172 occur.
@@ -774,6 +932,12 @@ class format_topicsactivitycards extends format_topics {
         return implode(', ', $fields);
     }
 
+    /**
+     * Get the column classes for a card of the given width at each breakpoint.
+     *
+     * @param int|null $renderwidth width in columns on medium screens and up
+     * @return string CSS classes
+     */
     public function normalise_render_width($renderwidth) {
         $renderwidth = $renderwidth ?? 4;
         $renderwidthsm = $renderwidth * 2 > 12 ? 12 : $renderwidth * 2;
@@ -781,6 +945,12 @@ class format_topicsactivitycards extends format_topics {
         return "col-$renderwidthxs col-sm-$renderwidthsm col-md-$renderwidth";
     }
 
+    /**
+     * Get the format options, with section options set to the course default resolved.
+     *
+     * @param int|section_info|stdClass|null $section
+     * @return array
+     */
     public function get_format_options($section = null) {
         $options = parent::get_format_options($section);
 
@@ -799,8 +969,16 @@ class format_topicsactivitycards extends format_topics {
         return $options;
     }
 
+    /**
+     * @var array|null The tags used for sorting on the course home page.
+     */
     private $tactags = null;
 
+    /**
+     * Get the tags used for sorting on the course home page.
+     *
+     * @return array
+     */
     public function get_tactags() {
         global $PAGE;
 
@@ -870,6 +1048,8 @@ class format_topicsactivitycards extends format_topics {
     }
 
     /**
+     * Options for choosing a Font Awesome icon.
+     *
      * @return array
      * @throws coding_exception
      */
@@ -905,6 +1085,11 @@ function format_topicsactivitycards_inplace_editable($itemtype, $itemid, $newval
     }
 }
 
+/**
+ * File manager options for card images.
+ *
+ * @return array
+ */
 function format_topicsactivitycards_cardbackgroundimage_filemanageroptions() {
     global $COURSE;
     return [
@@ -915,6 +1100,13 @@ function format_topicsactivitycards_cardbackgroundimage_filemanageroptions() {
     ];
 }
 
+/**
+ * Whether the card settings should be shown on the edit form of an activity in the given section.
+ *
+ * @param stdClass $course
+ * @param int|stdClass $section
+ * @return bool
+ */
 function format_topicsactivitycards_showcoursemoduleelements($course, $section) {
     if ($course->format !== 'topicsactivitycards') {
         return false;
@@ -1053,6 +1245,13 @@ function format_topicsactivitycards_coursemodule_standard_elements($formwrapper,
     $form->setDefaults((array)$values);
 }
 
+/**
+ * Save the card settings when an activity is saved.
+ *
+ * @param stdClass $data data from the module form
+ * @param stdClass $course
+ * @return stdClass
+ */
 function format_topicsactivitycards_coursemodule_edit_post_actions($data, $course) {
     global $SITE;
 
@@ -1131,6 +1330,13 @@ function format_topicsactivitycards_coursemodule_edit_post_actions($data, $cours
     return $data;
 }
 
+/**
+ * Validate the card settings on the activity edit form.
+ *
+ * @param moodleform_mod $formwrapper
+ * @param array $data
+ * @return array errors indexed by element name
+ */
 function format_topicsactivitycards_coursemodule_validation($formwrapper, $data) {
     if (!format_topicsactivitycards_showcoursemoduleelements($formwrapper->get_course(), $formwrapper->get_section())) {
         return [];
@@ -1149,6 +1355,17 @@ function format_topicsactivitycards_coursemodule_validation($formwrapper, $data)
     return $errors;
 }
 
+/**
+ * Serve the files from the format file areas.
+ *
+ * @param stdClass $course
+ * @param stdClass|null $cm
+ * @param context $context
+ * @param string $filearea
+ * @param array $args
+ * @param bool $forcedownload
+ * @return bool false if the file was not found, does not return if found
+ */
 function format_topicsactivitycards_pluginfile($course, $cm, context $context, $filearea, $args, $forcedownload) {
     $itemid = array_shift($args); // Ignore revision - designed to prevent caching problems only...
 
@@ -1163,6 +1380,11 @@ function format_topicsactivitycards_pluginfile($course, $cm, context $context, $
     send_stored_file($file, 0, 0, true);
 }
 
+/**
+ * Map the icons used by this plugin to Font Awesome icons.
+ *
+ * @return array
+ */
 function format_topicsactivitycards_get_fontawesome_icon_map() {
     return [
         'format_topicsactivitycards:i/fullscreen' => 'fa-expand',

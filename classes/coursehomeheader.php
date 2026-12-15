@@ -24,9 +24,21 @@ namespace format_topicsactivitycards;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class coursehomeheader implements \renderable {
+    /**
+     * @var \stdClass The course.
+     */
     public $course;
+    /**
+     * @var array The course format options.
+     */
     public $formatoptions;
 
+    /**
+     * Constructor.
+     *
+     * @param \stdClass $course The course.
+     * @param array $formatoptions The course format options.
+     */
     public function __construct(\stdClass $course, $formatoptions) {
         $this->course = $course;
         $this->formatoptions = $formatoptions;

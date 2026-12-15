@@ -40,7 +40,18 @@ global $CFG;
 require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/format/topics/tests/format_topics_test.php');
 
+/**
+ * Unit tests for the activity cards course format, run against the topics format tests.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \format_topicsactivitycards
+ */
 final class format_topicsactivitycards_test extends format_topics_test {
+    /**
+     * @var \testing_data_generator|null Data generator that creates courses in this format.
+     */
     protected static $generator = null;
     /**
      * Get data generator

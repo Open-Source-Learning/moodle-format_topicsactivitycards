@@ -30,6 +30,13 @@ require_once("$CFG->dirroot/lib/testing/generator/data_generator.php");
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class overridde_testing_data_generator extends testing_data_generator {
+    /**
+     * Create a test course, using this format where the topics format is requested.
+     *
+     * @param array|stdClass $record
+     * @param array|null $options
+     * @return stdClass course record
+     */
     public function create_course($record = null, ?array $options = null) {
 
         $record = (array)$record;

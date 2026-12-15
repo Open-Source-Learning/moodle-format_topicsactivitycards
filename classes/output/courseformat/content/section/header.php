@@ -31,7 +31,20 @@ namespace format_topicsactivitycards\output\courseformat\content\section;
 use core_courseformat\output\local\content\section\header as header_base;
 use format_topicsactivitycards;
 
+/**
+ * Section header output for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class header extends header_base {
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param \renderer_base $output typically, the renderer that's calling this function
+     * @return \stdClass data context for a mustache template
+     */
     public function export_for_template(\renderer_base $output): \stdClass {
         $model = parent::export_for_template($output);
 

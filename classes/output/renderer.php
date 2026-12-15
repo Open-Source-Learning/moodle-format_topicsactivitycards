@@ -33,9 +33,22 @@ use format_topics\output\renderer as section_renderer;
 use format_topicsactivitycards\coursehomeheader;
 use moodle_url;
 
+/**
+ * Renderer for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class renderer extends section_renderer {
     // Override any necessary renderer method here.
 
+    /**
+     * Render the heading card shown on the course home page.
+     *
+     * @param coursehomeheader $renderable
+     * @return string HTML
+     */
     public function render_coursehomeheader(coursehomeheader $renderable) {
         $course = new core_course_list_element($renderable->course);
 

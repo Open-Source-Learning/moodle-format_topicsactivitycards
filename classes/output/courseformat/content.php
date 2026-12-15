@@ -30,6 +30,13 @@ namespace format_topicsactivitycards\output\courseformat;
 use context_course;
 use format_topics\output\courseformat\content as content_base;
 
+/**
+ * Course content output for the activity cards course format.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class content extends content_base {
     /**
      * Returns the output class template path.
@@ -40,6 +47,12 @@ class content extends content_base {
         return 'format_topicsactivitycards/local/content';
     }
 
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param \renderer_base $output typically, the renderer that's calling this function
+     * @return \stdClass data context for a mustache template
+     */
     public function export_for_template(\renderer_base $output) {
         global $PAGE;
 

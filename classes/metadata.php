@@ -30,7 +30,17 @@ namespace format_topicsactivitycards;
 use html_writer;
 use stdClass;
 
+/**
+ * Card settings of a course module.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class metadata extends \core\persistent {
+    /**
+     * Database table.
+     */
     const TABLE = 'topicsactivitycards_metadata';
 
     /**
@@ -99,6 +109,11 @@ class metadata extends \core\persistent {
         ];
     }
 
+    /**
+     * Get the duration formatted for display on the card.
+     *
+     * @return string HTML, or an empty string if there is no duration
+     */
     public function formattedduration() {
         if (empty($this->get('duration'))) {
             return '';

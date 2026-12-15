@@ -34,7 +34,20 @@ use format_topicsactivitycards;
 use renderer_base;
 use stdClass;
 
+/**
+ * Section output, adding the card settings of the section.
+ *
+ * @package    format_topicsactivitycards
+ * @copyright  2021, Andrew Hancox
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class section extends section_base {
+    /**
+     * Export this data so it can be used as the context for a mustache template.
+     *
+     * @param renderer_base $output typically, the renderer that's calling this function
+     * @return stdClass data context for a mustache template
+     */
     public function export_for_template(renderer_base $output): stdClass {
         $model = parent::export_for_template($output);
         $format = $this->format;
@@ -134,6 +147,13 @@ class section extends section_base {
         return $model;
     }
 
+    /**
+     * Add the section course modules to the data structure.
+     *
+     * @param stdClass $data the current cm data reference
+     * @param renderer_base $output typically, the renderer that's calling this function
+     * @return bool if the cm has name data
+     */
     protected function add_cm_data(stdClass &$data, renderer_base $output): bool {
         $sectionoptions = $this->format->get_format_options($this->section);
         $section = $this->section;
@@ -177,6 +197,12 @@ class section extends section_base {
         return $result;
     }
 
+    /**
+     * Returns the output class template path.
+     *
+     * @param renderer_base $renderer typically, the renderer that's calling this function
+     * @return string the template path
+     */
     public function get_template_name(renderer_base $renderer): string {
         return "format_topicsactivitycards/local/content/section";
     }
