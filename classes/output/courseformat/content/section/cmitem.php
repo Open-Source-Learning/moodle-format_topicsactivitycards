@@ -96,7 +96,10 @@ class cmitem extends cmitem_base {
             $model->extraclasses = $metadata->get('additionalcssclasses');
             if (!empty($metadata->get('fontawesomeicon'))) {
                 $model->fontawesomeicon = $output->pix_icon(
-                    explode(':', $metadata->get('fontawesomeicon'))[1], '', null, ['class' => 'text-dark']
+                    explode(':', $metadata->get('fontawesomeicon'))[1],
+                    '',
+                    null,
+                    ['class' => 'text-dark']
                 );
             }
         }

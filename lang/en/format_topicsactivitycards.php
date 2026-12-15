@@ -29,6 +29,8 @@ $string['aboutthiscourse'] = 'About this course';
 $string['activitydescription'] = 'Override activity description';
 $string['additionalcssclasses'] = 'Additional CSS classes';
 $string['addsections'] = 'Add section';
+$string['autofullscreenscorm'] = 'Automatically make SCORM packages full-screen';
+$string['autofullscreenscorm_help'] = 'If enabled, the SCORM player will switch to full-screen the first time the learner clicks, taps or presses a key inside the SCORM package. Learners can leave full-screen at any time by pressing Esc.';
 $string['cardfooter'] = 'Card footer';
 $string['cardimage'] = 'Card image';
 $string['cardimagedescription'] = 'An image 398px by 174px';
@@ -77,8 +79,6 @@ $string['showfromothers'] = 'Show section';
 $string['showfullscreen'] = 'Show full-screen toggle';
 
 
-$string['autofullscreenscorm'] = 'Automatically make SCORM packages full-screen';
-$string['autofullscreenscorm_help'] = 'If enabled, the SCORM player will switch to full-screen the first time the learner clicks, taps or presses a key inside the SCORM package. Learners can leave full-screen at any time by pressing Esc.';
 $string['collapsible'] = 'Collapsible';
 
 

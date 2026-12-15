@@ -33,7 +33,6 @@ use renderer_base;
 use stdClass;
 
 class section extends section_base {
-
     public function export_for_template(renderer_base $output): stdClass {
         $model = parent::export_for_template($output);
         $format = $this->format;
@@ -85,7 +84,6 @@ class section extends section_base {
         } else {
             $model->returntocourselink = course_get_url($this->format->get_course()->id);
             return $model;
-
         }
 
         if ($sectionoptions['sectionheading'] == format_topicsactivitycards::SECTIONHEADING_HEADER) {
@@ -105,7 +103,10 @@ class section extends section_base {
         }
         if (!empty($sectionoptions['fontawesomeicon'])) {
             $model->fontawesomeicon = $output->pix_icon(
-                explode(':', $sectionoptions['fontawesomeicon'])[1], '', null, ['class' => 'text-dark']
+                explode(':', $sectionoptions['fontawesomeicon'])[1],
+                '',
+                null,
+                ['class' => 'text-dark']
             );
         }
 

@@ -32,7 +32,6 @@ use format_topicsactivitycards\coursehomeheader;
 use moodle_url;
 
 class renderer extends section_renderer {
-
     // Override any necessary renderer method here.
 
     public function render_coursehomeheader(coursehomeheader $renderable) {
@@ -57,8 +56,10 @@ class renderer extends section_renderer {
 
         if ($course->has_summary()) {
             $chelper = new coursecat_helper();
-            $model->coursesummary = $chelper->get_course_formatted_summary($course,
-                ['overflowdiv' => true, 'noclean' => true, 'para' => false]);
+            $model->coursesummary = $chelper->get_course_formatted_summary(
+                $course,
+                ['overflowdiv' => true, 'noclean' => true, 'para' => false]
+            );
         }
 
         if (

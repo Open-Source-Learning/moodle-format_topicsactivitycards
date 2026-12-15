@@ -29,7 +29,6 @@ use context_course;
 use format_topics\output\courseformat\content as content_base;
 
 class content extends content_base {
-
     /**
      * Returns the output class template path.
      *
@@ -65,7 +64,8 @@ class content extends content_base {
                     'tactagsheader',
                     0
                 ),
-                $formatoptions['tactagsheaderformat']);
+                $formatoptions['tactagsheaderformat']
+            );
 
             $data->completionhelp .= $output->render_from_template('format_topicsactivitycards/lozenges', [
                 'lozengesheader' => $lozengesheader,

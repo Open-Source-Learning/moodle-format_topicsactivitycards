@@ -53,11 +53,14 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
         // Since this method is executed before the restore we can do some pre-checks here.
         // In case of merging backup into existing course find the current number of sections.
         $target = $this->step->get_task()->get_target();
-        if (($target == backup::TARGET_CURRENT_ADDING || $target == backup::TARGET_EXISTING_ADDING) &&
-                $this->need_restore_numsections()) {
+        if (
+            ($target == backup::TARGET_CURRENT_ADDING || $target == backup::TARGET_EXISTING_ADDING) &&
+                $this->need_restore_numsections()
+        ) {
             $maxsection = $DB->get_field_sql(
-                    'SELECT max(section) FROM {course_sections} WHERE course = ?',
-                    [$this->step->get_task()->get_courseid()]);
+                'SELECT max(section) FROM {course_sections} WHERE course = ?',
+                [$this->step->get_task()->get_courseid()]
+            );
             $this->originalnumsections = (int)$maxsection;
         }
 
@@ -68,7 +71,6 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
      * Dummy process method
      */
     public function process_dummy_course() {
-
     }
 
     public function define_module_plugin_structure() {
@@ -91,12 +93,15 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
             return;
         }
 
-        $data->cmid = $this->get_mappingid('course_module', $data->cmid );
+        $data->cmid = $this->get_mappingid('course_module', $data->cmid);
         if (!$DB->insert_record('topicsactivitycards_metadata', $data)) {
-            throw new moodle_exception('invalidrecordid', 'format_topicsactivitycards', '',
-                    'Could not set summary status. topicsactivitycards format database is not ready. An admin must visit the notifications section.');
+            throw new moodle_exception(
+                'invalidrecordid',
+                'format_topicsactivitycards',
+                '',
+                'Could not set summary status. topicsactivitycards format database is not ready. An admin must visit the notifications section.'
+            );
         }
-
     }
 
     public function after_restore_module() {

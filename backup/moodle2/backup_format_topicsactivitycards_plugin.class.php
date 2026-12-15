@@ -26,7 +26,6 @@
 defined('MOODLE_INTERNAL') || die();
 
 class backup_format_topicsactivitycards_plugin extends backup_format_plugin {
-
     /**
      * Returns the format information to attach to course element
      */

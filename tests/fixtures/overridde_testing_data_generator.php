@@ -20,7 +20,7 @@ use testing_data_generator;
 
 require_once("$CFG->dirroot/lib/testing/generator/data_generator.php");
 class overridde_testing_data_generator extends testing_data_generator {
-    public function create_course($record=null, array $options=null) {
+    public function create_course($record = null, array $options = null) {
 
         $record = (array)$record;
 
