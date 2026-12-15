@@ -1,0 +1,100 @@
+@format @format_topicsactivitycards @format_topicsactivitycards_screenshots @javascript
+Feature: Walk through the activity cards course format
+  In order to document how the activity cards format is used
+  As a teacher
+  I need to lay out a course as cards and see it as a learner does
+
+  # This feature doubles as the source of the screenshots in the documentation. To regenerate them, run it with the
+  # FORMAT_TOPICSACTIVITYCARDS_SCREENSHOT_DIR environment variable set to the folder the images should be saved in.
+  # Without the variable it runs as a normal test and no images are saved.
+
+  Background:
+    Given the following "users" exist:
+      | username | firstname | lastname | email                 |
+      | pshah    | Priya     | Shah     | p.shah@example.com    |
+      | slearner | Sam       | Learner  | s.learner@example.com |
+    And the following "courses" exist:
+      | fullname              | shortname | format              | numsections | initsections | sectionlayout | sectionheading | enablecompletion | showcompletionstate |
+      | Fire Safety Induction | FIRE      | topicsactivitycards | 4           | 1            | 10            | 20             | 1                | 1                   |
+    And the following "course enrolments" exist:
+      | user     | course | role           |
+      | pshah    | FIRE   | editingteacher |
+      | slearner | FIRE   | student        |
+    And the following activity cards section options exist:
+      | course | section | name                 | summary                                                              | image       | renderwidth | tactags              |
+      | FIRE   | 0       | Welcome              | <p>Everyone at Northfield College completes this course in their first week.</p> | certificate | 4 |                      |
+      | FIRE   | 1       | Getting started      | <p>What the course covers and how long it takes.</p>                 | welcome     | 4           | Essential            |
+      | FIRE   | 2       | Know the risks       | <p>Spot the hazards in your workplace before they become fires.</p>  | hazards     | 4           | Essential            |
+      | FIRE   | 3       | In an emergency      | <p>What to do, and where to go, when the alarm sounds.</p>           | evacuation  | 6           | Practical            |
+      | FIRE   | 4       | Check your knowledge | <p>Take the quiz and download your certificate.</p>                  | quiz        | 6           | Assessment           |
+    And the following "activities" exist:
+      | activity | course | section | name                        | idnumber   | intro                                                         | showdescription | completion | completionview |
+      | page     | FIRE   | 1       | How this course works       | howitworks | Four short sections, about an hour in total.                  | 1               | 2          | 1              |
+      | page     | FIRE   | 1       | Our fire safety policy      | policy     | The policy every member of staff signs.                       | 1               | 2          | 1              |
+      | page     | FIRE   | 2       | Common causes of fire       | causes     | The five things that start most workplace fires.              | 1               | 2          | 1              |
+      | page     | FIRE   | 2       | Spotting hazards            | hazards    | A walk round an office, a kitchen and a workshop.             | 1               | 2          | 1              |
+      | page     | FIRE   | 2       | Keeping escape routes clear | routes     | Why fire doors must never be propped open.                    | 1               | 2          | 1              |
+      | page     | FIRE   | 3       | Raising the alarm           | alarm      | How to raise the alarm, and who to call.                      | 1               | 2          | 1              |
+      | page     | FIRE   | 3       | Evacuation routes           | evacuate   | Find your nearest exit and assembly point.                    | 1               | 2          | 1              |
+      | page     | FIRE   | 3       | Using a fire extinguisher   | extinguish | Which extinguisher to use on which fire, and when not to try. | 1               | 2          | 1              |
+      | quiz     | FIRE   | 4       | Fire safety quiz            | quiz       | Ten questions. You need eight to pass.                        | 1               | 2          | 1              |
+      | page     | FIRE   | 4       | Your certificate            | cert       | Download your certificate once you've passed the quiz.        | 1               | 2          | 1              |
+    And the following activity cards exist:
+      | activity   | image       | duration | renderwidth | tactags    | cardfooter                                      | fontawesomeicon |
+      | howitworks | welcome     | 300      | 6           | Essential  | <p>5 minute read</p>                            |                 |
+      | policy     |             | 600      | 6           | Essential  | <p>PDF to download and keep</p>                 | core:i/report   |
+      | causes     | hazards     | 600      | 4           | Essential  | <p>Video and transcript</p>                     |                 |
+      | hazards    | welcome     | 900      | 4           | Practical  | <p>Interactive</p>                              |                 |
+      | routes     | evacuation  | 300      | 4           | Essential  | <p>Short read</p>                               |                 |
+      | alarm      | equipment   | 300      | 4           | Essential  | <p>Short read</p>                               |                 |
+      | evacuate   | evacuation  | 600      | 4           | Practical  | <p>Includes a map of each building</p>          |                 |
+      | extinguish | equipment   | 1200     | 4           | Practical  | <p>Video, with a practical session to book</p>  |                 |
+      | quiz       | quiz        | 900      | 6           | Assessment | <p>Ten questions</p>                            |                 |
+      | cert       | certificate | 60       | 6           | Assessment | <p>PDF</p>                                      |                 |
+    And the site is named "Northfield College" for activity cards screenshots
+    And I prepare the browser for activity cards screenshots
+
+  Scenario: Lay out a course as cards and use it as a learner
+    # The course home page, with each section as a card.
+    Given I am on the "Fire Safety Induction" course page logged in as slearner
+    Then I should see "Know the risks"
+    And I should see "In an emergency"
+    And I save an activity cards screenshot "course-home" of "#region-main" "css_element"
+
+    # A section, with each activity as a card.
+    When I click on "Know the risks" "link" in the "region-main" "region"
+    Then I should see "Spotting hazards"
+    And I should see "Interactive"
+    And I save an activity cards screenshot "section" of "#region-main" "css_element"
+
+    # Filtering by tag.
+    When I click on "Practical" "link" in the ".tag_tag_lozenges" "css_element"
+    And I save an activity cards screenshot "tags" of "#region-main" "css_element"
+    Then I should see "Spotting hazards"
+    And I should not see "Common causes of fire" in the "region-main" "region"
+
+    # A section with a card that has an icon rather than an image.
+    When I am on the "Fire Safety Induction" course page
+    And I click on "Getting started" "link" in the "region-main" "region"
+    Then I should see "Our fire safety policy"
+    And I save an activity cards screenshot "icon-card" of "#region-main" "css_element"
+
+  Scenario: Set up a course, its sections and its activities as cards
+    # The course settings.
+    Given I am on the "Fire Safety Induction" "course editing" page logged in as pshah
+    And I expand all fieldsets
+    Then I should see "Width of course page"
+    And I save an activity cards screenshot "course-settings" of "#id_courseformathdr" "css_element"
+
+    # A section's settings.
+    When I am on "Fire Safety Induction" course homepage with editing mode on
+    And I edit the section "2"
+    And I expand all fieldsets
+    Then I should see "Section activities layout"
+    And I save an activity cards screenshot "section-settings" of "#region-main form" "css_element"
+
+    # An activity's card settings.
+    When I am on the "Spotting hazards" "page activity editing" page
+    And I expand all fieldsets
+    Then I should see "Width (out of 12)"
+    And I save an activity cards screenshot "activity-settings" of "#id_format_topicsactivitycards" "css_element"
