@@ -1,0 +1,30 @@
+# camp listing manifest: descriptive content for the plugin's page.
+# camp ingests this file at each tagged release.
+# Schema: https://camp-registry.org/schema/listing.schema.json
+name: Topics activity cards format
+summary: A course format that shows sections and activities as cards, with images, durations and tags learners can filter by.
+description: |
+  Lay a course out as cards rather than a list of links. Each section and
+  activity gets a card with its own image or icon, description and width,
+  and learners can see at a glance what's in the course and how long it
+  takes.
+
+  - Show sections as linked cards, as cards with their activities, or as headings
+  - Show a section's activities as cards or as a list
+  - Card images, section videos and icons
+  - Durations, footers and card-only descriptions for activities
+  - Tags that learners can filter the course by
+  - Course heading card with the learner's progress
+  - Full-screen button for SCORM packages, or full-screen on first use
+  - Extra CSS classes on any card, for themes to style
+labels:
+  - commercial-support-available
+category: course-format
+screenshots:
+  - path: .camp/screenshots/course-home.png
+    caption: A course home page with sections as cards
+  - path: .camp/screenshots/section.png
+    caption: A section with its activities as cards
+links:
+  docs: https://open-source-learning.github.io/moodle-format_topicsactivitycards/
+  issues: https://github.com/Open-Source-Learning/moodle-format_topicsactivitycards/issues
