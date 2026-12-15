@@ -34,7 +34,11 @@ class backup_format_topicsactivitycards_plugin extends backup_format_plugin {
         // Create one standard named plugin element (the visible container).
         // The courseid not required as populated on restore.
         $pluginwrapper = new backup_nested_element($this->get_recommended_name());
-        $metadatarecords = new backup_nested_element('metadata', ['cmid'], ['duration', 'renderwidth', 'overlaycardimage', 'cleanandtruncatedescription', 'additionalcssclasses']);
+        $metadatarecords = new backup_nested_element(
+            'metadata',
+            ['cmid'],
+            ['duration', 'renderwidth', 'overlaycardimage', 'cleanandtruncatedescription', 'additionalcssclasses']
+        );
 
         // Connect the visible container ASAP.
         $plugin->add_child($pluginwrapper);
@@ -55,7 +59,12 @@ class backup_format_topicsactivitycards_plugin extends backup_format_plugin {
         $plugin = $this->get_plugin_element();
 
         $pluginwrapper = new backup_nested_element($this->get_recommended_name());
-        $pluginwrapper->annotate_files('format_topicsactivitycards', 'sectioncardbackgroundimage', null, $this->task->get_contextid());
+        $pluginwrapper->annotate_files(
+            'format_topicsactivitycards',
+            'sectioncardbackgroundimage',
+            null,
+            $this->task->get_contextid()
+        );
 
         $plugin->add_child($pluginwrapper);
 

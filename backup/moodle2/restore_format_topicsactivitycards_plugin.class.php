@@ -76,7 +76,8 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
     }
 
     /**
-     * Process the 'plugin_format_topicsactivitycards_course' element within the 'course' element in the 'course.xml' file in the '/course'
+     * Process the 'plugin_format_topicsactivitycards_course' element within the 'course' element in the 'course.xml' file
+     * in the '/course'
      * folder of the zipped backup 'mbz' file.
      */
     public function process_metadata($data) {
@@ -97,7 +98,8 @@ class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
                 'invalidrecordid',
                 'format_topicsactivitycards',
                 '',
-                'Could not set summary status. topicsactivitycards format database is not ready. An admin must visit the notifications section.'
+                'Could not set summary status. topicsactivitycards format database is not ready. ' .
+                    'An admin must visit the notifications section.'
             );
         }
     }

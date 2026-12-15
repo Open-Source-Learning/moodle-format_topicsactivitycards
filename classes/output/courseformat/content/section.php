@@ -73,7 +73,10 @@ class section extends section_base {
                 $section->id
             );
 
-            $model->summary->summarytext = format_text($model->summary->summarytext, $sectionoptions['overridesectionsummaryformat']);
+            $model->summary->summarytext = format_text(
+                $model->summary->summarytext,
+                $sectionoptions['overridesectionsummaryformat']
+            );
         }
 
         if (empty($this->format->get_sectionnum())) {
@@ -111,7 +114,9 @@ class section extends section_base {
         }
 
         if (!empty($sectionoptions['sectioncardbackgroundvideo'])) {
-            $model->cardvideo = core_media_manager::instance()->embed_alternatives([new \moodle_url($sectionoptions['sectioncardbackgroundvideo'])]);
+            $model->cardvideo = core_media_manager::instance()->embed_alternatives(
+                [new \moodle_url($sectionoptions['sectioncardbackgroundvideo'])]
+            );
         }
 
         if ($section->uservisible) {

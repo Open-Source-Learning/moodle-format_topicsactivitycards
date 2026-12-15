@@ -147,8 +147,10 @@ class format_topicsactivitycards extends format_topics {
                     'element_attributes' => [
                         [
                             self::SECTIONHEADING_HEADER => get_string('sectionheading_header', 'format_topicsactivitycards'),
-                            self::SECTIONHEADING_LINKEDCARD => get_string('sectionheading_linkedcard', 'format_topicsactivitycards'),
-                            self::SECTIONHEADING_CARD_WITHCONTENTS => get_string('sectionheading_card_withcontents', 'format_topicsactivitycards'),
+                            self::SECTIONHEADING_LINKEDCARD =>
+                                get_string('sectionheading_linkedcard', 'format_topicsactivitycards'),
+                            self::SECTIONHEADING_CARD_WITHCONTENTS =>
+                                get_string('sectionheading_card_withcontents', 'format_topicsactivitycards'),
                         ],
                     ],
                 ];
@@ -283,7 +285,8 @@ class format_topicsactivitycards extends format_topics {
                     self::SECTIONHEADING_COURSEDEFAULT => get_string('coursedefault', 'format_topicsactivitycards'),
                     self::SECTIONHEADING_HEADER => get_string('sectionheading_header', 'format_topicsactivitycards'),
                     self::SECTIONHEADING_LINKEDCARD => get_string('sectionheading_linkedcard', 'format_topicsactivitycards'),
-                    self::SECTIONHEADING_CARD_WITHCONTENTS => get_string('sectionheading_card_withcontents', 'format_topicsactivitycards'),
+                    self::SECTIONHEADING_CARD_WITHCONTENTS =>
+                        get_string('sectionheading_card_withcontents', 'format_topicsactivitycards'),
                 ],
             ],
         ];
@@ -460,7 +463,15 @@ class format_topicsactivitycards extends format_topics {
             $formatoptions = $this->get_format_options();
             $values->tactagsheader = $formatoptions['tactagsheader'] ?? '';
             $values->tactagsheaderformat = $formatoptions['tactagsheaderformat'] ?? FORMAT_HTML;
-            $values = file_prepare_standard_editor($values, 'tactagsheader', $this->texteditoroptions(), $coursecontext, 'format_topicsactivitycards', 'tactagsheader', 0);
+            $values = file_prepare_standard_editor(
+                $values,
+                'tactagsheader',
+                $this->texteditoroptions(),
+                $coursecontext,
+                'format_topicsactivitycards',
+                'tactagsheader',
+                0
+            );
 
             unset($values->tactagsheader);
             unset($values->tactagsheaderformat);
@@ -677,7 +688,14 @@ class format_topicsactivitycards extends format_topics {
         $this->section_cardimages = [];
 
         $fs = get_file_storage();
-        $filerecords = $fs->get_area_files(context_course::instance($this->course->id)->id, 'format_topicsactivitycards', 'sectioncardbackgroundimage', false, 'itemid', false);
+        $filerecords = $fs->get_area_files(
+            context_course::instance($this->course->id)->id,
+            'format_topicsactivitycards',
+            'sectioncardbackgroundimage',
+            false,
+            'itemid',
+            false
+        );
 
         foreach ($filerecords as $file) {
             if ($file->get_filesize() == 0) {
@@ -951,7 +969,12 @@ function format_topicsactivitycards_coursemodule_standard_elements($formwrapper,
 
     $form->addElement('advcheckbox', 'overlaycardimage', '', get_string('overlaycardimage', 'format_topicsactivitycards'));
 
-    $form->addElement('advcheckbox', 'cleanandtruncatedescription', '', get_string('cleanandtruncatedescription', 'format_topicsactivitycards'));
+    $form->addElement(
+        'advcheckbox',
+        'cleanandtruncatedescription',
+        '',
+        get_string('cleanandtruncatedescription', 'format_topicsactivitycards')
+    );
 
     $form->addElement(
         'filemanager',
@@ -961,10 +984,16 @@ function format_topicsactivitycards_coursemodule_standard_elements($formwrapper,
         format_topicsactivitycards_cardbackgroundimage_filemanageroptions()
     );
 
-    $form->addElement('autocomplete', 'fontawesomeicon', get_string('icon', 'format_topicsactivitycards'), format_topicsactivitycards::get_fontawesome_icon_options());
+    $form->addElement(
+        'autocomplete',
+        'fontawesomeicon',
+        get_string('icon', 'format_topicsactivitycards'),
+        format_topicsactivitycards::get_fontawesome_icon_options()
+    );
 
     $form->addElement('select', 'viewbutton', get_string('viewbutton', 'format_topicsactivitycards'), [
-        \format_topicsactivitycards::VIEWBUTTON_COURSEDEFAULT => get_string('viewbutton_coursedefault', 'format_topicsactivitycards'),
+        \format_topicsactivitycards::VIEWBUTTON_COURSEDEFAULT =>
+            get_string('viewbutton_coursedefault', 'format_topicsactivitycards'),
         \format_topicsactivitycards::VIEWBUTTON_ACTIVITYNAME => get_string('viewbutton_activityname', 'format_topicsactivitycards'),
         \format_topicsactivitycards::VIEWBUTTON_BUTTON => get_string('viewbutton_button', 'format_topicsactivitycards'),
     ]);
@@ -984,7 +1013,13 @@ function format_topicsactivitycards_coursemodule_standard_elements($formwrapper,
 
     $editoroptions = ['maxfiles' => EDITOR_UNLIMITED_FILES,
         'maxbytes' => $SITE->maxbytes, 'context' => $formwrapper->get_context(), ];
-    $form->addElement('editor', 'activitydescription_editor', get_string('activitydescription', 'format_topicsactivitycards'), null, $editoroptions);
+    $form->addElement(
+        'editor',
+        'activitydescription_editor',
+        get_string('activitydescription', 'format_topicsactivitycards'),
+        null,
+        $editoroptions
+    );
     $form->setType('activitydescription_editor', PARAM_CLEANHTML);
 
     $values = file_prepare_standard_editor(

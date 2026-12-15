@@ -119,7 +119,12 @@ final class format_topicsactivitycards_test extends format_topics_test {
         $teacherrole = $DB->get_record('role', ['shortname' => 'editingteacher']);
         $this->getDataGenerator()->enrol_user($user->id, $course->id, $teacherrole->id);
 
-        $res = \core_external::update_inplace_editable('format_topicsactivitycards', 'sectionname', $section->id, 'New section name');
+        $res = \core_external::update_inplace_editable(
+            'format_topicsactivitycards',
+            'sectionname',
+            $section->id,
+            'New section name'
+        );
         $res = external_api::clean_returnvalue(\core_external::update_inplace_editable_returns(), $res);
         $this->assertEquals('New section name', $res['value']);
         $this->assertEquals('New section name', $DB->get_field('course_sections', 'name', ['id' => $section->id]));
@@ -146,7 +151,11 @@ final class format_topicsactivitycards_test extends format_topics_test {
         $section = $DB->get_record('course_sections', ['course' => $course->id, 'section' => 2]);
 
         // Call callback format_topics_inplace_editable() directly.
-        $tmpl = component_callback('format_topicsactivitycards', 'inplace_editable', ['sectionname', $section->id, 'Rename me again']);
+        $tmpl = component_callback(
+            'format_topicsactivitycards',
+            'inplace_editable',
+            ['sectionname', $section->id, 'Rename me again']
+        );
         $this->assertInstanceOf('core\output\inplace_editable', $tmpl);
         $res = $tmpl->export_for_template($PAGE->get_renderer('core'));
         $this->assertEquals('Rename me again', $res['value']);
