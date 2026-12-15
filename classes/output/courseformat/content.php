@@ -92,6 +92,9 @@ class content extends content_base {
             $PAGE->requires->js_call_amd('format_topicsactivitycards/tactags', 'init');
         }
 
+        // The format hides Moodle's collapse all control: do not render the one Moodle 5.3 adds above the sections.
+        $data->collapsemenu = false;
+
         $data->format .= ' topics';
         return $data;
     }
