@@ -41,6 +41,12 @@
       display: none;
     }
 
+    // Keep the activity count and progress of a section card apart, and let them wrap on narrow cards.
+    .section-summary-activities {
+      flex-wrap: wrap;
+      gap: 0.25rem 1rem;
+    }
+
     li.section.tac-container {
       border: 0 !important;
       padding: 1em;

@@ -30,6 +30,10 @@
 .format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .hidesummary .section-summary-activities {
   display: none;
 }
+.format-topicsactivitycards.path-course-view #page ul.topicsactivitycards .section-summary-activities {
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
 .format-topicsactivitycards.path-course-view #page ul.topicsactivitycards li.section.tac-container {
   border: 0 !important;
   padding: 1em;
