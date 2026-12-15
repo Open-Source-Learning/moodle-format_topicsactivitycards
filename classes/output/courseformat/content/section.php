@@ -128,9 +128,11 @@ class section extends section_base {
             );
         }
 
-        if (!empty($sectionoptions['sectioncardbackgroundvideo'])) {
+        // Clean the URL as the section form does, in case it came from a backup.
+        $cardvideo = clean_param($sectionoptions['sectioncardbackgroundvideo'] ?? '', PARAM_URL);
+        if (!empty($cardvideo)) {
             $model->cardvideo = core_media_manager::instance()->embed_alternatives(
-                [new \moodle_url($sectionoptions['sectioncardbackgroundvideo'])]
+                [new \moodle_url($cardvideo)]
             );
         }
 

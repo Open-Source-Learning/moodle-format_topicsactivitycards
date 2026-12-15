@@ -64,6 +64,7 @@ $string['overlaycardimage'] = 'Overlay card image';
 $string['overridefixedwidthcoursepage'] = 'Width of course page';
 $string['overridesectionsummary'] = 'Override section summary';
 $string['pluginname'] = 'Topics activity cards format';
+$string['privacy:metadata'] = 'The Topics activity cards format stores card settings for courses, sections and activities, but no personal data.';
 $string['renderwidth'] = 'Width (out of 12)';
 $string['returntocourse'] = 'Back to course';
 $string['section0_onsectionpageslabel'] = 'Show section zero on linked sections';

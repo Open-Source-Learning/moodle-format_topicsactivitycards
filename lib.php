@@ -991,6 +991,9 @@ class format_topicsactivitycards extends format_topics {
 
         if (empty($this->get_sectionnum())) {
             foreach ($this->get_sections() as $section) {
+                if (!$this->is_section_visible($section)) {
+                    continue;
+                }
                 $tactags = $this->get_format_options($section);
 
                 if (empty($tactags['tactags'])) {
@@ -1012,8 +1015,13 @@ class format_topicsactivitycards extends format_topics {
             }
         }
 
+        $modinfo = $this->get_modinfo();
         foreach ($this->get_cm_metadatas() as $metadata) {
             if (empty($metadata->get('tactags'))) {
+                continue;
+            }
+            $cm = $modinfo->cms[$metadata->get('cmid')] ?? null;
+            if (!$cm || !$cm->is_visible_on_course_page()) {
                 continue;
             }
 
@@ -1259,13 +1267,9 @@ function format_topicsactivitycards_coursemodule_edit_post_actions($data, $cours
         return $data;
     }
 
-    $fieldspresent = false;
-    foreach (array_keys(metadata::properties_definition()) as $key) {
-        if (isset($data->$key)) {
-            $fieldspresent = true;
-        }
-    }
-    if (!$fieldspresent) {
+    // Only save the card settings when they came from the activity edit form, not when an activity is created or
+    // updated some other way, such as by a web service or backup and restore.
+    if (!isset($data->activitydescription_editor, $data->cardfooter_editor)) {
         return $data;
     }
 
@@ -1367,6 +1371,23 @@ function format_topicsactivitycards_coursemodule_validation($formwrapper, $data)
  * @return bool false if the file was not found, does not return if found
  */
 function format_topicsactivitycards_pluginfile($course, $cm, context $context, $filearea, $args, $forcedownload) {
+    $courseareas = ['sectioncardbackgroundimage', 'overridesectionsummary', 'tactagsheader'];
+    $moduleareas = ['cardbackgroundimage', 'activitydescription', 'cardfooter'];
+
+    if ($context->contextlevel == CONTEXT_COURSE && in_array($filearea, $courseareas)) {
+        require_course_login($course, true);
+    } else if ($context->contextlevel == CONTEXT_MODULE && in_array($filearea, $moduleareas)) {
+        // As for activity descriptions in core: the files of an activity that is shown on the course page, even if it
+        // is restricted, can be seen by anyone who can see the course page.
+        require_course_login($course, true);
+        $cminfo = get_fast_modinfo($course)->get_cm($cm->id);
+        if (!$cminfo->uservisible && !$cminfo->is_visible_on_course_page()) {
+            require_course_login($course, true, $cminfo);
+        }
+    } else {
+        return false;
+    }
+
     $itemid = array_shift($args); // Ignore revision - designed to prevent caching problems only...
 
     $relativepath = implode('/', $args);
