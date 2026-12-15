@@ -89,4 +89,18 @@ final class tactags_test extends \advanced_testcase {
             $this->get_labels($course)
         );
     }
+
+    /**
+     * Tag labels are escaped when shown.
+     */
+    public function test_tag_labels_are_escaped(): void {
+        global $OUTPUT;
+
+        $html = $OUTPUT->render_from_template('format_topicsactivitycards/lozenges', [
+            'lozenges' => [(object) ['id' => 1, 'label' => '<img src=x onerror=alert(1)>', 'link' => '#']],
+        ]);
+
+        $this->assertStringNotContainsString('<img', $html);
+        $this->assertStringContainsString('&lt;img src=x onerror=alert(1)&gt;', $html);
+    }
 }
