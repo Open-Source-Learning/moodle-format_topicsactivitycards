@@ -93,3 +93,4 @@ $string['view'] = 'View';
 $string['viewbutton'] = 'Replace activity with name with view button';
 $string['viewbutton_activityname'] = 'Show activity name';
 $string['viewbutton_button'] = 'Show view button';
+$string['viewbutton_coursedefault'] = 'Course default';
