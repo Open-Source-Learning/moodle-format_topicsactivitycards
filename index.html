@@ -78,11 +78,20 @@
     <p>Walkthrough</p>
     <a href="#course-home">The course home page</a>
     <a href="#section">A section of activity cards</a>
+    <p>Layouts</p>
+    <a href="#layout-linked">Linked cards</a>
+    <a href="#layout-card">Card with activities</a>
+    <a href="#layout-list">Card with a list</a>
+    <a href="#layout-heading">Heading with activities</a>
+    <a href="#layout-options">Mixing layouts</a>
+    <p>Features</p>
     <a href="#tags">Filtering by tag</a>
-    <a href="#icons">Icons and durations</a>
-    <a href="#layouts">Other section layouts</a>
+    <a href="#icons">Images, videos and icons</a>
+    <a href="#durations">Durations</a>
+    <a href="#card-text">Your words on the card</a>
     <a href="#heading-card">The course heading card</a>
     <a href="#scorm">Full-screen SCORM</a>
+    <p>Setting it up</p>
     <a href="#course-settings">Setting up the course</a>
     <a href="#section-settings">Setting up a section</a>
     <a href="#activity-settings">Setting up an activity's card</a>
@@ -156,7 +165,6 @@ php admin/cli/upgrade.php</code></pre>
     <section id="walkthrough">
       <h2>Walkthrough</h2>
       <p class="section-lead">This walkthrough follows a <em>Fire Safety Induction</em> course at <em>Northfield College</em>, set up by Priya Shah and taken by Sam Learner.</p>
-
       <div class="usecase" id="course-home">
         <span class="tag">Learner</span>
         <h3>The course home page</h3>
@@ -177,9 +185,67 @@ php admin/cli/upgrade.php</code></pre>
           <figcaption>Activities shown as cards, with a footer under each description.</figcaption>
         </figure>
       </div>
+    </section>
+
+    <section id="layouts">
+      <h2>Layouts</h2>
+      <p class="section-lead">How sections and their activities can be laid out. Each section chooses its own.</p>
+
+      <div class="usecase" id="layout-linked">
+        <span class="tag">Layout</span>
+        <h3>Linked cards</h3>
+        <p>Each section is a card on the course home page, and choosing it opens the section on its own page. This is the layout used by <em>Fire Safety Induction</em> in the <a href="#course-home">walkthrough</a>, and it suits a course with a few big sections.</p>
+        <p>Inside the section, the activities can be cards, as in <a href="#section">A section of activity cards</a>, or a list.</p>
+      </div>
+
+      <div class="usecase" id="layout-card">
+        <span class="tag">Layout</span>
+        <h3>Card with activities</h3>
+        <p>A shorter course, such as <em>Fire Warden Training</em>, can show each section's activities straight on the course page. Here the section is a card, with its activities as cards inside it.</p>
+        <figure class="shot">
+          <a class="frame" href="images/card-with-activities.png"><img src="images/card-with-activities.png" alt="A section card, Your role as a warden, with three activity cards inside it, each with a View button" width="1802" height="2142" loading="lazy"></a>
+          <figcaption>A section shown as a card with its activities, each with a view button.</figcaption>
+        </figure>
+      </div>
+
+      <div class="usecase" id="layout-list">
+        <span class="tag">Layout</span>
+        <h3>Card with a list</h3>
+        <p>For short items such as checklists, the activities can be a plain list inside the section's card.</p>
+        <figure class="shot narrow">
+          <a class="frame" href="images/list-layout.png"><img src="images/list-layout.png" alt="A section card, Checklists, with two activities listed inside it" width="916" height="1194" loading="lazy"></a>
+          <figcaption>A section shown as a card with its activities in a list.</figcaption>
+        </figure>
+      </div>
+
+      <div class="usecase" id="layout-heading">
+        <span class="tag">Layout</span>
+        <h3>Heading with activities</h3>
+        <p>The section is a heading, with its activity cards laid out across the full width of the page beneath it.</p>
+        <figure class="shot">
+          <a class="frame" href="images/heading-layout.png"><img src="images/heading-layout.png" alt="A section heading, Drills, with two activity cards across the page" width="1802" height="1204" loading="lazy"></a>
+          <figcaption>A section shown as a heading, with its activities as cards.</figcaption>
+        </figure>
+      </div>
+
+      <div class="usecase" id="layout-options">
+        <span class="tag">Layout</span>
+        <h3>Mixing layouts and section options</h3>
+        <p>Every section has its own layout, so one course can mix them, as <em>Fire Warden Training</em> does. The course sets the default for new sections.</p>
+        <ul>
+          <li><strong>Width.</strong> Each section card, and each activity card, sets its width out of 12, so a row can hold one large card or several small ones.</li>
+          <li><strong>Collapsing.</strong> Sections shown with their activities can be collapsed by learners, and can start collapsed.</li>
+          <li><strong>Title and description.</strong> Any section can hide its title, or show its description cleaned of formatting and shortened to fit the card.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <p class="section-lead">What the cards can show, whichever layout they use.</p>
 
       <div class="usecase" id="tags">
-        <span class="tag">Learner</span>
+        <span class="tag">Feature</span>
         <h3>Filtering by tag</h3>
         <p>Sam wants to start with the practical activities, so he chooses the <strong>Practical</strong> tag. Only the cards tagged <em>Practical</em> are left. Choosing more tags adds their cards back, and choosing a tag again removes it.</p>
         <p>Tags work the same way on the course home page, where they filter the sections, and choosing a section's tag shows all of its activities. Learners only see tags from sections and activities they can see. The course's <strong>Tags intro</strong> setting adds text above the tags, such as "Choose a topic to filter the course".</p>
@@ -190,39 +256,30 @@ php admin/cli/upgrade.php</code></pre>
       </div>
 
       <div class="usecase" id="icons">
-        <span class="tag">Learner</span>
-        <h3>Icons and durations</h3>
-        <p>Not every activity needs an image. In <strong>Getting started</strong>, the fire safety policy's card has an icon instead, and shows that it takes about ten minutes to read.</p>
+        <span class="tag">Feature</span>
+        <h3>Images, videos and icons</h3>
+        <p>A card can show an image, a video or an icon. In <strong>Getting started</strong>, the fire safety policy's card has an icon instead of an image. Section cards can also play a video at the top of the card.</p>
         <figure class="shot">
           <a class="frame" href="images/icon-card.png"><img src="images/icon-card.png" alt="Two activity cards side by side, one with an image and one with an icon and a 10 mins duration" width="1862" height="1206" loading="lazy"></a>
           <figcaption>A card with an image beside one with an icon and a duration.</figcaption>
         </figure>
       </div>
 
-      <div class="usecase" id="layouts">
-        <span class="tag">Learner</span>
-        <h3>Other section layouts</h3>
-        <p>Linked cards suit a course with a few big sections. Sam's next course, <em>Fire Warden Training</em>, is shorter, so Priya shows each section's activities straight on the course page. Every section can have its own layout.</p>
-        <p><strong>Card with activities.</strong> The section is a card, with its activities as cards inside it. Here each activity has a <strong>View</strong> button in place of a link on its name, which gives learners a bigger, clearer target.</p>
-        <figure class="shot">
-          <a class="frame" href="images/card-with-activities.png"><img src="images/card-with-activities.png" alt="A section card, Your role as a warden, with three activity cards inside it, each with a View button" width="1802" height="2142" loading="lazy"></a>
-          <figcaption>A section shown as a card with its activities, each with a view button.</figcaption>
-        </figure>
-        <p><strong>Card with a list.</strong> For short items such as checklists, the activities can be a plain list inside the section's card.</p>
-        <figure class="shot narrow">
-          <a class="frame" href="images/list-layout.png"><img src="images/list-layout.png" alt="A section card, Checklists, with two activities listed inside it" width="916" height="1194" loading="lazy"></a>
-          <figcaption>A section shown as a card with its activities in a list.</figcaption>
-        </figure>
-        <p><strong>Heading with activities.</strong> The section is a heading, with its activity cards laid out across the full width of the page beneath it. The <em>Planning a drill</em> card shows a description written just for the card, in place of the activity's own.</p>
-        <figure class="shot">
-          <a class="frame" href="images/heading-layout.png"><img src="images/heading-layout.png" alt="A section heading, Drills, with two activity cards across the page" width="1802" height="1204" loading="lazy"></a>
-          <figcaption>A section shown as a heading, with its activities as cards.</figcaption>
-        </figure>
-        <p>Sections shown with their activities can be collapsed by learners, and can start collapsed. Any section can also hide its title, or show its description cleaned of formatting and shortened to fit the card.</p>
+      <div class="usecase" id="durations">
+        <span class="tag">Feature</span>
+        <h3>Durations</h3>
+        <p>Each activity can say how long it takes, such as <em>10 mins</em> on the policy card above. It's shown in a circle on the card's image, so learners can plan their time before they start.</p>
+      </div>
+
+      <div class="usecase" id="card-text">
+        <span class="tag">Feature</span>
+        <h3>Your words on the card</h3>
+        <p>A card can have its own description in place of the activity's, as the <em>Planning a drill</em> card does under <a href="#layout-heading">Heading with activities</a>, and a footer that says what to expect, such as <em>Short read</em> or <em>Includes a template</em>.</p>
+        <p>Each activity can also show a <strong>View</strong> button in place of a link on its name, as in <a href="#layout-card">Card with activities</a>, which gives learners a bigger, clearer target. The course sets the default.</p>
       </div>
 
       <div class="usecase" id="heading-card">
-        <span class="tag">Learner</span>
+        <span class="tag">Feature</span>
         <h3>The course heading card</h3>
         <p>At the top of the course page, a card shows the course's name, its image if it has one, and how far Sam has got. <strong>About this course</strong> opens the course summary.</p>
         <figure class="shot">
@@ -232,7 +289,7 @@ php admin/cli/upgrade.php</code></pre>
       </div>
 
       <div class="usecase" id="scorm">
-        <span class="tag">Learner</span>
+        <span class="tag">Feature</span>
         <h3>Full-screen SCORM</h3>
         <p>Interactive SCORM packages work best with the whole screen. With <strong>Show full-screen toggle</strong> on, the SCORM player has a button at the top right that shows the package full-screen.</p>
         <p>With <strong>Automatically make SCORM packages full-screen</strong> on, Sam doesn't need to find the button: the player goes full-screen the first time he clicks, taps or presses a key in the package. He can leave full-screen with <kbd>Esc</kbd>, and it won't switch back on its own.</p>
@@ -241,6 +298,11 @@ php admin/cli/upgrade.php</code></pre>
           <figcaption>The SCORM player, with the full-screen button beside the activity's name.</figcaption>
         </figure>
       </div>
+    </section>
+
+    <section id="setup">
+      <h2>Setting it up</h2>
+      <p class="section-lead">Where Priya sets all this up, and what she sees while she does.</p>
 
       <div class="usecase" id="course-settings">
         <span class="tag">Teacher</span>
