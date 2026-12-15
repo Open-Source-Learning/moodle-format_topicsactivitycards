@@ -1259,13 +1259,9 @@ function format_topicsactivitycards_coursemodule_edit_post_actions($data, $cours
         return $data;
     }
 
-    $fieldspresent = false;
-    foreach (array_keys(metadata::properties_definition()) as $key) {
-        if (isset($data->$key)) {
-            $fieldspresent = true;
-        }
-    }
-    if (!$fieldspresent) {
+    // Only save the card settings when they came from the activity edit form, not when an activity is created or
+    // updated some other way, such as by a web service or backup and restore.
+    if (!isset($data->activitydescription_editor, $data->cardfooter_editor)) {
         return $data;
     }
 
