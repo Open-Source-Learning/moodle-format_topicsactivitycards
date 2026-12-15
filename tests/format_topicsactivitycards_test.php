@@ -42,7 +42,6 @@ final class format_topicsactivitycards_test extends format_topics_test {
     protected static $generator = null;
     /**
      * Get data generator
-     * @static
      * @return testing_data_generator
      */
     public static function getdatagenerator() {
