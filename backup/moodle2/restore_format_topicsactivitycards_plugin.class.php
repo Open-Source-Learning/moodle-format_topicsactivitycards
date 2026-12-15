@@ -23,8 +23,6 @@
  * @copyright 2021, Andrew Hancox
  */
 
-defined('MOODLE_INTERNAL') || die();
-
 
 class restore_format_topicsactivitycards_plugin extends restore_format_plugin {
     /** @var int */
