@@ -740,7 +740,7 @@ class format_topicsactivitycards extends format_topics {
             'reference'    => 'reference',
             'lastsync'     => 'referencelastsync', ];
 
-        // id is specifically named to prevent overlaping between the two tables.
+        // The id is specifically named to prevent overlaping between the two tables.
         $fields = [];
         $fields[] = $filesprefix . '.id AS id';
         foreach ($filefields as $field) {

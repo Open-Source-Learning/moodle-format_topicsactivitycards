@@ -119,7 +119,7 @@ class section extends section_base {
         }
 
         if (empty($sectionoptions['overridesectionsummary'])) {
-            if (!empty($sectionoptions['cleanandtruncatedescription']) && strlen($model->summary->summarytext) > 250) {// width!
+            if (!empty($sectionoptions['cleanandtruncatedescription']) && strlen($model->summary->summarytext) > 250) { // Width!
                 $model->summary->summarytext = shorten_text(strip_tags($model->summary->summarytext), 250);
             }
         }
