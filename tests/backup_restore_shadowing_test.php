@@ -15,6 +15,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Tests for backing up and restoring courses alongside other course formats.
+ *
  * @package format_topicsactivitycards
  * @link https://opensourcelearning.co.uk
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -36,7 +38,6 @@ require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
  * @covers \backup_format_topicsactivitycards_plugin
  */
 final class backup_restore_shadowing_test extends \advanced_testcase {
-
     /**
      * Back a course up in import mode (uncompressed directory kept on disk for inspection).
      *
@@ -124,6 +125,35 @@ final class backup_restore_shadowing_test extends \advanced_testcase {
             'format_topicsactivitycards must not attach its course-level branch to a backup of '
                 . 'a course using a different format, or it will shadow that format\'s own branch '
                 . 'in the (first-match-wins) course-format optigroup.'
+        );
+    }
+
+    /**
+     * A course using a different installed format must not have the module-level course-format branch of its
+     * activities shadowed by ours either.
+     */
+    public function test_module_branch_not_attached_for_other_formats(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $othercourse = $this->getDataGenerator()->create_course(
+            ['format' => 'topics', 'numsections' => 1]
+        );
+        $page = $this->getDataGenerator()->create_module('page', ['course' => $othercourse->id, 'section' => 1]);
+
+        $backupid = $this->backup_course($othercourse);
+        $modulexml = file_get_contents(
+            $CFG->tempdir . DIRECTORY_SEPARATOR . 'backup' . DIRECTORY_SEPARATOR . $backupid
+                . DIRECTORY_SEPARATOR . 'activities' . DIRECTORY_SEPARATOR . 'page_' . $page->cmid
+                . DIRECTORY_SEPARATOR . 'module.xml'
+        );
+
+        $this->assertStringNotContainsString(
+            'plugin_format_topicsactivitycards_module',
+            $modulexml,
+            'format_topicsactivitycards must not attach its module-level branch to activities in a course '
+                . 'using a different format.'
         );
     }
 
