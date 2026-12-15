@@ -80,9 +80,13 @@
     <a href="#section">A section of activity cards</a>
     <a href="#tags">Filtering by tag</a>
     <a href="#icons">Icons and durations</a>
+    <a href="#layouts">Other section layouts</a>
+    <a href="#heading-card">The course heading card</a>
+    <a href="#scorm">Full-screen SCORM</a>
     <a href="#course-settings">Setting up the course</a>
     <a href="#section-settings">Setting up a section</a>
     <a href="#activity-settings">Setting up an activity's card</a>
+    <a href="#editing">Editing the course</a>
     <p>Reference</p>
     <a href="#reference">Settings</a>
     <a href="#styling">Styling the cards</a>
@@ -178,7 +182,7 @@ php admin/cli/upgrade.php</code></pre>
         <span class="tag">Learner</span>
         <h3>Filtering by tag</h3>
         <p>Sam wants to start with the practical activities, so he chooses the <strong>Practical</strong> tag. Only the cards tagged <em>Practical</em> are left. Choosing more tags adds their cards back, and choosing a tag again removes it.</p>
-        <p>Tags work the same way on the course home page, where they filter the sections. Learners only see tags from sections and activities they can see.</p>
+        <p>Tags work the same way on the course home page, where they filter the sections, and choosing a section's tag shows all of its activities. Learners only see tags from sections and activities they can see. The course's <strong>Tags intro</strong> setting adds text above the tags, such as "Choose a topic to filter the course".</p>
         <figure class="shot">
           <a class="frame" href="images/tags.png"><img src="images/tags.png" alt="The section filtered to the Practical tag, leaving one card: Spotting hazards" width="1862" height="1122" loading="lazy"></a>
           <figcaption>The section filtered by the Practical tag.</figcaption>
@@ -195,6 +199,49 @@ php admin/cli/upgrade.php</code></pre>
         </figure>
       </div>
 
+      <div class="usecase" id="layouts">
+        <span class="tag">Learner</span>
+        <h3>Other section layouts</h3>
+        <p>Linked cards suit a course with a few big sections. Sam's next course, <em>Fire Warden Training</em>, is shorter, so Priya shows each section's activities straight on the course page. Every section can have its own layout.</p>
+        <p><strong>Card with activities.</strong> The section is a card, with its activities as cards inside it. Here each activity has a <strong>View</strong> button in place of a link on its name, which gives learners a bigger, clearer target.</p>
+        <figure class="shot">
+          <a class="frame" href="images/card-with-activities.png"><img src="images/card-with-activities.png" alt="A section card, Your role as a warden, with three activity cards inside it, each with a View button" width="1802" height="2142" loading="lazy"></a>
+          <figcaption>A section shown as a card with its activities, each with a view button.</figcaption>
+        </figure>
+        <p><strong>Card with a list.</strong> For short items such as checklists, the activities can be a plain list inside the section's card.</p>
+        <figure class="shot narrow">
+          <a class="frame" href="images/list-layout.png"><img src="images/list-layout.png" alt="A section card, Checklists, with two activities listed inside it" width="916" height="1194" loading="lazy"></a>
+          <figcaption>A section shown as a card with its activities in a list.</figcaption>
+        </figure>
+        <p><strong>Heading with activities.</strong> The section is a heading, with its activity cards laid out across the full width of the page beneath it. The <em>Planning a drill</em> card shows a description written just for the card, in place of the activity's own.</p>
+        <figure class="shot">
+          <a class="frame" href="images/heading-layout.png"><img src="images/heading-layout.png" alt="A section heading, Drills, with two activity cards across the page" width="1802" height="1204" loading="lazy"></a>
+          <figcaption>A section shown as a heading, with its activities as cards.</figcaption>
+        </figure>
+        <p>Sections shown with their activities can be collapsed by learners, and can start collapsed. Any section can also hide its title, or show its description cleaned of formatting and shortened to fit the card.</p>
+      </div>
+
+      <div class="usecase" id="heading-card">
+        <span class="tag">Learner</span>
+        <h3>The course heading card</h3>
+        <p>At the top of the course page, a card shows the course's name, its image if it has one, and how far Sam has got. <strong>About this course</strong> opens the course summary.</p>
+        <figure class="shot">
+          <a class="frame" href="images/heading-card.png"><img src="images/heading-card.png" alt="A card with the course name, Fire Warden Training, an About this course link and a 0% progress ring" width="1862" height="460" loading="lazy"></a>
+          <figcaption>The course heading card, with the learner's progress.</figcaption>
+        </figure>
+      </div>
+
+      <div class="usecase" id="scorm">
+        <span class="tag">Learner</span>
+        <h3>Full-screen SCORM</h3>
+        <p>Interactive SCORM packages work best with the whole screen. With <strong>Show full-screen toggle</strong> on, the SCORM player has a button at the top right that shows the package full-screen.</p>
+        <p>With <strong>Automatically make SCORM packages full-screen</strong> on, Sam doesn't need to find the button: the player goes full-screen the first time he clicks, taps or presses a key in the package. He can leave full-screen with <kbd>Esc</kbd>, and it won't switch back on its own.</p>
+        <figure class="shot">
+          <a class="frame" href="images/scorm.png"><img src="images/scorm.png" alt="A SCORM package in the player, with the full-screen button at the top right" width="2022" height="2334" loading="lazy"></a>
+          <figcaption>The SCORM player, with the full-screen button beside the activity's name.</figcaption>
+        </figure>
+      </div>
+
       <div class="usecase" id="course-settings">
         <span class="tag">Teacher</span>
         <h3>Setting up the course</h3>
@@ -208,7 +255,7 @@ php admin/cli/upgrade.php</code></pre>
       <div class="usecase" id="section-settings">
         <span class="tag">Teacher</span>
         <h3>Setting up a section</h3>
-        <p>Each section has settings of its own: its layout, its card's width, image or video, its tags, and extra CSS classes. Priya can override the section's description just for its card, or have it cleaned and shortened automatically.</p>
+        <p>Each section has settings of its own: its layout, its card's width, image or video, its tags, and extra CSS classes. A card video takes the address of a video Moodle can play, such as a YouTube or Vimeo link, and is shown at the top of the card. Priya can override the section's description just for its card, or have it cleaned and shortened automatically.</p>
         <figure class="shot narrow">
           <a class="frame" href="images/section-settings.png"><img src="images/section-settings.png" alt="A section's settings, with its layout, tags, width, card image and card video" width="2308" height="4128" loading="lazy"></a>
           <figcaption>A section's settings.</figcaption>
@@ -222,6 +269,16 @@ php admin/cli/upgrade.php</code></pre>
         <figure class="shot narrow">
           <a class="frame" href="images/activity-settings.png"><img src="images/activity-settings.png" alt="An activity's card settings: tags, duration, width, card image, icon, view button, description override and card footer" width="1600" height="3820" loading="lazy"></a>
           <figcaption>An activity's card settings.</figcaption>
+        </figure>
+      </div>
+
+      <div class="usecase" id="editing">
+        <span class="tag">Teacher</span>
+        <h3>Editing the course</h3>
+        <p>With editing mode on, Priya sees the course laid out as her learners do, with Moodle's usual editing controls on every section and card. She can add, move and edit activities in place, and each section's menu takes her to its card settings.</p>
+        <figure class="shot narrow">
+          <a class="frame" href="images/editing.png"><img src="images/editing.png" alt="The Fire Warden Training course in editing mode, with edit controls on each section and activity card" width="1802" height="5772" loading="lazy"></a>
+          <figcaption>The course page in editing mode.</figcaption>
         </figure>
       </div>
     </section>
@@ -280,6 +337,17 @@ php admin/cli/upgrade.php</code></pre>
     <section id="styling">
       <h2>Styling the cards</h2>
       <p>The cards use Moodle's own Bootstrap classes, so they pick up your theme's colours and fonts. To style a particular section or activity, give it <strong>Additional CSS classes</strong> and add rules for them to your theme's custom CSS.</p>
+      <p>For example, to make every card with the class <code>featured</code> stand out, add this to <em>Site administration › Appearance › Themes › Boost › Advanced settings › Raw SCSS</em>:</p>
+<pre><code>/* Activity cards with the class "featured". */
+.activity.featured .activity-inner-wrapper {
+  border: 3px solid #f0833a;
+}
+
+/* Section cards with the class "featured". */
+.section.featured .section-inner-wrapper {
+  background: #fff6e8;
+}</code></pre>
+      <p>Every card also has the classes of its layout, such as <code>sectionheadinglinkedcard</code> on linked card sections and <code>layoutcards</code> on sections whose activities are cards, and every activity card has <code>modtype_</code> and the activity type, such as <code>modtype_quiz</code>.</p>
       <p>The format's HTML and CSS classes are kept as stable as possible between releases, so custom CSS written for one release keeps working after an upgrade.</p>
     </section>
 
